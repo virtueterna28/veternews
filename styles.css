@@ -1,0 +1,298 @@
+/* Tema kerajaan: biru safir, emas lembut, dan latar dokumentasi */
+:root {
+    --royal-blue: #172b72;
+    --royal-blue-deep: #0b153d;
+    --royal-blue-mid: #233686;
+    --royal-gold: #e8c66a;
+    --royal-gold-light: #fff0b8;
+    --royal-text: #f5f3ea;
+    --royal-muted: #c7d2eb;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--royal-text);
+    overflow-x: hidden;
+    background-color: var(--royal-blue-deep);
+    background-image:
+        linear-gradient(135deg, rgba(8, 18, 55, 0.92), rgba(24, 45, 111, 0.84) 52%, rgba(126, 96, 32, 0.54)),
+        url('https://res.cloudinary.com/oce0lebd/image/upload/v1796179234/anggota_veternitirs-100kb.jpg');
+    background-position: center, center;
+    background-size: cover, cover;
+    background-attachment: fixed, fixed;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+#navbar {
+    background: linear-gradient(110deg, #0b153d 0%, #233686 58%, #80652d 100%) !important;
+    border-bottom: 1px solid rgba(255, 224, 143, 0.55);
+}
+
+#mobile-menu {
+    background: linear-gradient(135deg, #14245f, #263d8b 70%, #80652d) !important;
+}
+
+#beranda {
+    background-color: #101d4e;
+    border-bottom: 3px solid rgba(232, 198, 106, 0.85);
+}
+
+#beranda > .absolute.inset-0.bg-gradient-to-b {
+    background-image: linear-gradient(to bottom, rgba(13, 27, 76, 0.72), rgba(28, 47, 111, 0.58), rgba(8, 15, 41, 0.88)) !important;
+}
+
+/* Semua bagian konten memakai permukaan biru kerajaan, bukan panel putih */
+#tentang,
+#berita {
+    background: linear-gradient(135deg, rgba(11, 21, 61, 0.97), rgba(24, 43, 105, 0.96) 58%, rgba(74, 59, 34, 0.94)) !important;
+}
+
+#penanggung-jawab {
+    background: linear-gradient(125deg, rgba(17, 33, 86, 0.98), rgba(31, 52, 119, 0.96) 58%, rgba(102, 78, 35, 0.93)) !important;
+}
+
+#kontak {
+    background: linear-gradient(135deg, rgba(10, 20, 57, 0.97), rgba(30, 49, 113, 0.96) 58%, rgba(93, 71, 32, 0.94)) !important;
+    border-color: rgba(232, 198, 106, 0.28) !important;
+}
+
+footer {
+    background: linear-gradient(115deg, #0b153d 0%, #233686 60%, #70582b 100%) !important;
+    border-top: 3px solid var(--royal-gold);
+}
+
+/* Tipografi bagian konten */
+#tentang h2,
+#penanggung-jawab h2,
+#berita h2,
+#tentang h3,
+#penanggung-jawab h3,
+#berita h3 {
+    color: #fffaf0 !important;
+}
+
+#tentang p,
+#penanggung-jawab p,
+#berita p {
+    color: var(--royal-muted) !important;
+}
+
+#tentang strong,
+#penanggung-jawab strong {
+    color: var(--royal-gold-light) !important;
+}
+
+#tentang h2 span,
+#penanggung-jawab h2 span,
+#berita h2 span {
+    color: var(--royal-gold) !important;
+}
+
+#tentang h2::before,
+#penanggung-jawab h2::before,
+#berita h2::before {
+    content: '♛';
+    display: inline-block;
+    margin-right: 0.45em;
+    color: var(--royal-gold);
+    font-size: 0.72em;
+    vertical-align: 0.12em;
+}
+
+/* Label dan ornamen emas */
+#tentang .inline-flex.rounded-full,
+#berita .inline-flex.rounded-full {
+    background: rgba(232, 198, 106, 0.13) !important;
+    color: var(--royal-gold-light) !important;
+    border: 1px solid rgba(232, 198, 106, 0.3);
+}
+
+#tentang .w-16,
+#penanggung-jawab .w-12 {
+    background: linear-gradient(90deg, #a77c24, #f1d986) !important;
+}
+
+/* Kartu nilai, profil, dan berita */
+#tentang .rounded-2xl.bg-slate-50 {
+    background: linear-gradient(145deg, rgba(31, 50, 113, 0.9), rgba(15, 29, 77, 0.96)) !important;
+    border-color: rgba(232, 198, 106, 0.35) !important;
+    box-shadow: 0 8px 24px rgba(3, 9, 31, 0.25);
+}
+
+#tentang .rounded-2xl.bg-slate-50 h3,
+#news-grid article h3 {
+    color: #fff7df !important;
+}
+
+#tentang .rounded-2xl.bg-slate-50 p,
+#news-grid article p {
+    color: #c7d2eb !important;
+}
+
+#penanggung-jawab > div > .bg-white,
+#news-grid article {
+    background: linear-gradient(145deg, rgba(24, 42, 101, 0.98), rgba(11, 21, 59, 0.98)) !important;
+    border-color: rgba(232, 198, 106, 0.4) !important;
+    box-shadow: 0 16px 42px rgba(3, 9, 31, 0.25);
+}
+
+#penanggung-jawab .text-slate-900,
+#news-grid .text-slate-900 {
+    color: #fff7df !important;
+}
+
+#penanggung-jawab .text-slate-600,
+#news-grid .text-slate-600 {
+    color: #c7d2eb !important;
+}
+
+#penanggung-jawab .text-slate-500,
+#news-grid .text-slate-500 {
+    color: #d0d8e9 !important;
+}
+
+#penanggung-jawab .border-slate-100,
+#news-grid .border-slate-100 {
+    border-color: rgba(232, 198, 106, 0.24) !important;
+}
+
+#penanggung-jawab a .bg-\[\#eef2ff\] {
+    background: rgba(232, 198, 106, 0.16) !important;
+    color: var(--royal-gold-light) !important;
+}
+
+#penanggung-jawab a.text-\[\#233686\] {
+    color: var(--royal-gold-light) !important;
+}
+
+#berita .bg-slate-100 {
+    background: rgba(232, 198, 106, 0.12) !important;
+    color: #fff2c5 !important;
+    border: 1px solid rgba(232, 198, 106, 0.25);
+}
+
+#news-grid article > div:first-child > div:first-child {
+    background-image: linear-gradient(125deg, #172b72, #304da8 58%, #80652d) !important;
+}
+
+#news-grid article button {
+    color: var(--royal-gold-light) !important;
+    background: rgba(232, 198, 106, 0.14) !important;
+    border: 1px solid rgba(232, 198, 106, 0.3);
+}
+
+#news-grid article button:hover {
+    background: linear-gradient(110deg, #233686, #876a2c) !important;
+    color: white !important;
+}
+
+#news-grid article a:last-child {
+    background: linear-gradient(110deg, #233686, #876a2c) !important;
+}
+
+/* Panel kontak */
+#kontak .rounded-3xl.bg-gradient-to-r {
+    background-image: linear-gradient(115deg, #101d4e, #29449f 58%, #80652d) !important;
+    border: 1px solid rgba(255, 224, 143, 0.45);
+    box-shadow: 0 20px 50px rgba(3, 9, 31, 0.28);
+}
+
+/* Gambar dan bingkai beraksen emas */
+#tentang .relative.rounded-3xl.overflow-hidden {
+    box-shadow: 0 18px 50px rgba(3, 9, 31, 0.45), 0 0 0 2px rgba(232, 198, 106, 0.65);
+}
+
+#tentang img,
+#penanggung-jawab img {
+    outline-color: var(--royal-gold);
+}
+
+/* Pratinjau dokumen */
+#doc-modal {
+    background-color: rgba(5, 11, 34, 0.86) !important;
+}
+
+#doc-modal > div {
+    background: linear-gradient(145deg, #14245f, #0b153d) !important;
+    border-color: rgba(232, 198, 106, 0.48) !important;
+}
+
+#doc-modal > div > div:first-child {
+    background: linear-gradient(110deg, #14245f, #29449f 65%, #80652d) !important;
+}
+
+#doc-modal > div > div:nth-child(2) {
+    background: #101d4e !important;
+}
+
+/* Animasi reveal saat scroll */
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: all 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Transisi hero slider */
+.slide-item {
+    opacity: 0;
+    transform: scale(1.04);
+    transition: opacity 0.9s ease-in-out, transform 6s ease-out;
+    pointer-events: none;
+}
+
+.slide-item.active {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0b153d;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(#304da8, #b58a2d);
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #e8c66a;
+}
+
+@media (max-width: 767px) {
+    body {
+        background-attachment: scroll, scroll;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

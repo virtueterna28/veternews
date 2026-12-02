@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veterna News</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Konfigurasi Warna & Tipografi Kustom Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        veterna: {
+                            DEFAULT: '#233686',
+                            dark: '#18255e',
+                            light: '#324bb3',
+                            soft: '#eef2ff',
+                            accent: '#3b82f6'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(35, 54, 134, 0.12)',
+                        'card': '0 4px 20px -2px rgba(15, 23, 42, 0.06)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- CSS kustom -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="antialiased selection:bg-[#233686] selection:text-white">
+
+    <!-- ==================== HEADER & NAVIGATION BAR ==================== -->
+    <header id="navbar" class="sticky top-0 z-50 bg-[#233686] text-white shadow-lg transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Brand & Logo -->
+                <a href="#beranda" class="flex items-center gap-3.5 group focus:outline-none">
+                    <div class="w-11 h-11 rounded-xl bg-white/10 backdrop-blur-sm p-1.5 flex items-center justify-center border border-white/20 group-hover:scale-105 transition-transform duration-300">
+                        <img 
+                            src="https://res.cloudinary.com/oce0lebd/image/upload/v1796029544/logo_veterna_1.png" 
+                            alt="Logo Veterna 28" 
+                            class="w-full h-full object-contain"
+                            onerror="this.onerror=null; this.src='https://placehold.co/100x100/233686/ffffff?text=V28';"
+                        >
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-heading font-extrabold text-lg sm:text-xl tracking-tight leading-none text-white">
+                            Veterna News
+                        </span>
+                        <span class="text-xs font-medium text-blue-200 tracking-wider uppercase mt-0.5">
+                            Veterna 28 SMA Ar-Rohmah Putra
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Menu -->
+                <nav class="hidden md:flex items-center space-x-1 lg:space-x-2">
+                    <a href="#beranda" class="px-4 py-2 rounded-xl text-sm font-medium text-white/90 hover:text-white hover:bg-white/10 transition-all duration-200">
+                        Beranda
+                    </a>
+                    <a href="#tentang" class="px-4 py-2 rounded-xl text-sm font-medium text-white/90 hover:text-white hover:bg-white/10 transition-all duration-200">
+                        Tentang
+                    </a>
+                    <a href="#penanggung-jawab" class="px-4 py-2 rounded-xl text-sm font-medium text-white/90 hover:text-white hover:bg-white/10 transition-all duration-200">
+                        Penanggung Jawab
+                    </a>
+                    <a href="#berita" class="px-4 py-2 rounded-xl text-sm font-medium text-white/90 hover:text-white hover:bg-white/10 transition-all duration-200">
+                        Berita Terkini
+                    </a>
+                    <a href="#kontak" class="ml-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-[#233686] hover:bg-blue-50 shadow-sm hover:shadow transition-all duration-200">
+                        Kontak & Sosmed
+                    </a>
+                </nav>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" aria-label="Buka Menu Navigasi" class="md:hidden p-2.5 rounded-xl text-white hover:bg-white/10 focus:outline-none transition-colors">
+                    <i id="menu-icon" class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#1b2a6b] border-t border-white/10 px-4 pt-3 pb-5 space-y-1.5">
+            <a href="#beranda" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-white/10 transition">Beranda</a>
+            <a href="#tentang" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-white/10 transition">Tentang veternews</a>
+            <a href="#penanggung-jawab" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-white/10 transition">Penanggung Jawab</a>
+            <a href="#berita" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-white/10 transition">Kumpulan Berita</a>
+            <a href="#kontak" class="mobile-link block px-4 py-3 mt-2 rounded-xl text-base font-semibold bg-white text-[#233686] text-center">Kontak & Media Sosial</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION & IMAGE SLIDER ==================== -->
+    <section id="beranda" class="relative w-full h-[85vh] min-h-[560px] max-h-[820px] overflow-hidden bg-[#142052]">
+        
+        <!-- Slider Container -->
+        <div id="hero-slider" class="absolute inset-0 w-full h-full">
+            <!-- Slide 1 -->
+            <div class="slide-item active absolute inset-0 w-full h-full">
+                <img 
+                    src="https://res.cloudinary.com/oce0lebd/image/upload/v1796179234/anggota_veternitirs-100kb.jpg" 
+                    alt="Kebersamaan Angkatan Veterna 28 - Slide 1" 
+                    class="w-full h-full object-cover object-center"
+                    onerror="this.onerror=null; this.src='https://placehold.co/1600x900/233686/ffffff?text=Veterna+28+SMA+Ar-Rohmah+Putra';"
+                >
+            </div>
+            <!-- Slide 2 -->
+            <div class="slide-item absolute inset-0 w-full h-full">
+                <img 
+                    src="https://res.cloudinary.com/oce0lebd/image/upload/v1796029877/DSC09178-300kb.jpg" 
+                    alt="Dokumentasi Angkatan Veterna 28 - Slide 2" 
+                    class="w-full h-full object-cover object-center"
+                    onerror="this.onerror=null; this.src='https://placehold.co/1600x900/1b2a6b/ffffff?text=Liputan+Terkini+Veterna+28';"
+                >
+            </div>
+            <!-- Slide 3 -->
+            <div class="slide-item absolute inset-0 w-full h-full">
+                <img 
+                    src="https://res.cloudinary.com/oce0lebd/image/upload/v1796046357/ko-100kb.jpg" 
+                    alt="Kegiatan Coban Talun Veterna 28 - Slide 3" 
+                    class="w-full h-full object-cover object-center"
+                    onerror="this.onerror=null; this.src='https://placehold.co/1600x900/233686/ffffff?text=Coban+Talun+Veterna+28';"
+                >
+            </div>
+            <!-- Slide 4 -->
+            <div class="slide-item absolute inset-0 w-full h-full">
+                <img 
+                    src="https://res.cloudinary.com/oce0lebd/image/upload/v1796046357/Cuplikan_layar_2026-11-14_130750-100kb.jpg" 
+                    alt="Momen Angkatan Veterna 28 - Slide 4" 
+                    class="w-full h-full object-cover object-center"
+                    onerror="this.onerror=null; this.src='https://placehold.co/1600x900/1b2a6b/ffffff?text=Solidaritas+Veterna+28';"
+                >
+            </div>
+            <!-- Slide 5 -->
+            <div class="slide-item absolute inset-0 w-full h-full">
+                <img 
+                    src="https://res.cloudinary.com/oce0lebd/image/upload/v1796046358/Screenshot_20260106-164429-100kb.jpg" 
+                    alt="Generasi Unggul Veterna 28 - Slide 5" 
+                    class="w-full h-full object-cover object-center"
+                    onerror="this.onerror=null; this.src='https://placehold.co/1600x900/233686/ffffff?text=Veterna+News+Official';"
+                >
+            </div>
+        </div>
+
+        <!-- Gradient Overlay Biru Tua Elegan -->
+        <div class="absolute inset-0 bg-gradient-to-b from-[#233686]/80 via-[#152259]/75 to-[#0f172a]/90 z-10"></div>
+
+        <!-- Hero Content -->
+        <div class="relative z-20 h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center text-center">
+            
+            <!-- Logo Veterna Badge -->
+            <div class="mb-5 p-3 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 shadow-2xl animate-fade-in">
+                <img 
+                    src="https://res.cloudinary.com/oce0lebd/image/upload/v1796029544/logo_veterna_1.png" 
+                    alt="Logo Resmi Veterna" 
+                    class="w-20 h-20 sm:w-24 sm:h-24 object-contain"
+                    onerror="this.onerror=null; this.src='https://placehold.co/120x120/233686/ffffff?text=VETERNA';"
+                >
+            </div>
+
+            <!-- Pill Tagline -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-blue-100 text-xs sm:text-sm font-medium mb-4">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                Portal Jurnalistik veterna
+            </div>
+
+            <!-- Main Heading -->
+            <h1 class="font-heading font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight max-w-4xl leading-tight">
+                Veterna News <span class="text-blue-300 font-bold">(veternews)</span>
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="mt-4 text-base sm:text-lg lg:text-xl text-blue-100/90 max-w-2xl font-normal leading-relaxed">
+                Portal Berita &amp; Liputan Terkini Angkatan Veterna 28 SMA Ar-Rohmah Putra. Menyajikan informasi aktual, terpercaya, dan inspiratif.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+                <a href="#berita" class="px-7 py-3.5 rounded-2xl bg-white text-[#233686] font-heading font-bold text-sm sm:text-base shadow-lg hover:bg-blue-50 hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-2.5">
+                    <i class="fa-regular fa-newspaper"></i>
+                    Baca Berita Terkini
+                </a>
+                <a href="#tentang" class="px-7 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white backdrop-blur-md border border-white/25 font-heading font-semibold text-sm sm:text-base hover:-translate-y-0.5 transition-all duration-300">
+                    Kenali Veternews
+                </a>
+            </div>
+        </div>
+
+        <!-- Slider Navigation Arrows -->
+        <button id="prev-slide" aria-label="Slide Sebelumnya" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur-md border border-white/25 text-white flex items-center justify-center transition-all duration-200 focus:outline-none">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button id="next-slide" aria-label="Slide Berikutnya" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur-md border border-white/25 text-white flex items-center justify-center transition-all duration-200 focus:outline-none">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        <!-- Slider Indicators (Dots) -->
+        <div id="slider-dots" class="absolute bottom-6 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2.5 bg-black/25 backdrop-blur-md px-4 py-2 rounded-full border border-white/15">
+            <button data-index="0" aria-label="Slide 1" class="slider-dot w-7 h-2 rounded-full bg-white transition-all duration-300"></button>
+            <button data-index="1" aria-label="Slide 2" class="slider-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white/75 transition-all duration-300"></button>
+            <button data-index="2" aria-label="Slide 3" class="slider-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white/75 transition-all duration-300"></button>
+            <button data-index="3" aria-label="Slide 4" class="slider-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white/75 transition-all duration-300"></button>
+            <button data-index="4" aria-label="Slide 5" class="slider-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white/75 transition-all duration-300"></button>
+        </div>
+    </section>
+
+    <!-- ==================== BAGIAN 1: TENTANG VETERNEWS ==================== -->
+    <section id="tentang" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                
+                <!-- Kolom Kiri: Deskripsi & Nilai Utama -->
+                <div class="lg:col-span-6 reveal">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#eef2ff] text-[#233686] text-xs font-bold uppercase tracking-wider mb-4">
+                        <i class="fa-solid fa-circle-info"></i>
+                        Profil jurnalistik Angkatan
+                    </div>
+                    
+                    <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 leading-tight">
+                        Tentang <span class="text-[#233686]">veternews</span>
+                    </h2>
+                    
+                    <div class="w-16 h-1.5 bg-[#233686] rounded-full mt-4 mb-6"></div>
+
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+                        <strong class="text-slate-900 font-semibold">Veterna News (veternews)</strong> adalah halaman yang berfungsi sebagai wadah berita dan liputan terkini dari angkatan <strong class="text-[#233686] font-semibold">Veterna 28 SMA Ar-Rohmah Putra</strong> yang dikelola secara profesional dan transparan.
+                    </p>
+                    
+                    <p class="mt-4 text-slate-600 text-base leading-relaxed">
+                        Hadir sebagai jembatan informasi yang menghubungkan seluruh elemen angkatan, santri, maupun masyarakat luas dengan dinamika kegiatan, prestasi, serta wawasan aktual secara berimbang.
+                    </p>
+
+                    <!-- Highlight Cards -->
+                    <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 hover:border-[#233686]/30 transition-colors">
+                            <div class="w-10 h-10 rounded-xl bg-[#233686] text-white flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-award"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-slate-900 text-sm">Profesional</h3>
+                            <p class="text-xs text-slate-500 mt-1">Penyusunan liputan terstruktur dengan standar jurnalistik pelajar.</p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 hover:border-[#233686]/30 transition-colors">
+                            <div class="w-10 h-10 rounded-xl bg-[#233686] text-white flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-slate-900 text-sm">Transparan</h3>
+                            <p class="text-xs text-slate-500 mt-1">Informasi terbuka, faktual, dan dapat dipertanggungjawabkan.</p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 hover:border-[#233686]/30 transition-colors">
+                            <div class="w-10 h-10 rounded-xl bg-[#233686] text-white flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                            <h3 class="font-heading font-bold text-slate-900 text-sm">Aktual</h3>
+                            <p class="text-xs text-slate-500 mt-1">Liputan hangat seputar Ar-Rohmah hingga isu nasional.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Gambar Dokumentasi -->
+                <div class="lg:col-span-6 reveal">
+                    <div class="relative group">
+                        <!-- Dekorasi Latar Belakang Biru Tua -->
+                        <div class="absolute -inset-3 bg-gradient-to-tr from-[#233686] to-blue-400 rounded-3xl opacity-15 group-hover:opacity-25 blur-lg transition-opacity duration-500"></div>
+                        
+                        <div class="relative rounded-3xl overflow-hidden shadow-soft border-4 border-white bg-slate-100">
+                            <img 
+                                src="https://res.cloudinary.com/oce0lebd/image/upload/v1796179234/anggota_veternitirs-100kb.jpg" 
+                                alt="Tim dan Aktivitas Jurnalistik Veterna 28" 
+                                class="w-full h-[360px] sm:h-[440px] object-cover object-center group-hover:scale-105 transition-transform duration-700"
+                                onerror="this.onerror=null; this.src='https://placehold.co/800x600/233686/ffffff?text=Dokumentasi+Veterna+28';"
+                            >
+                            <!-- Caption Overlay Bawah -->
+                            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#142052]/90 via-[#142052]/50 to-transparent p-6">
+                                <span class="inline-block px-3 py-1 rounded-lg bg-white/20 backdrop-blur-md text-white text-xs font-semibold">
+                                    Dokumentasi Angkatan Veterna 28
+                                </span>
+                                <p class="text-white/90 text-sm mt-1.5 font-medium">
+                                    SMA Ar-Rohmah Putra Islamic Boarding School, Malang
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== BAGIAN 2: PENANGGUNG JAWAB VETERNEWS ==================== -->
+    <section id="penanggung-jawab" class="py-20 lg:py-24 bg-[#f1f5f9] relative overflow-hidden">
+        <!-- Ornamen Latar Halus -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-[#233686]/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2 pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <!-- Header Section -->
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-[#233686] text-xs font-bold uppercase tracking-wider shadow-sm mb-3">
+                    <i class="fa-solid fa-user-tie"></i>
+                    Redaksi &amp; Pengelola
+                </span>
+                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900">
+                    Penanggung Jawab <span class="text-[#233686]">Veternews</span>
+                </h2>
+                <p class="mt-3 text-slate-600 text-sm sm:text-base">
+                    Sosok di balik kurasi, penyusunan, dan publikasi berita resmi angkatan Veterna 28.
+                </p>
+            </div>
+
+            <!-- Profile Card -->
+            <div class="bg-white rounded-3xl shadow-soft border border-slate-200/70 overflow-hidden reveal">
+                <div class="grid grid-cols-1 md:grid-cols-12 items-center">
+                    
+                    <!-- Foto Profil -->
+                    <div class="md:col-span-5 h-full bg-gradient-to-br from-[#233686] to-[#16235c] p-6 sm:p-8 flex flex-col items-center justify-center relative">
+                        <div class="relative w-52 h-52 sm:w-60 sm:h-60 rounded-2xl overflow-hidden border-4 border-white/25 shadow-2xl">
+                            <img 
+                                src="https://github.com/virtueterna28/GPH/blob/main/foto/IMG_9176.jpg?raw=true" 
+                                alt="Athalah Hasan Al Ghifari - Penanggung Jawab Veternews" 
+                                class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
+                                onerror="this.onerror=null; this.src='https://placehold.co/500x500/233686/ffffff?text=Athalah+Hasan';"
+                            >
+                        </div>
+                        <div class="mt-4 text-center">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-white text-xs font-medium backdrop-blur-sm">
+                                <i class="fa-solid fa-pen-nib text-blue-300"></i>
+                                mantan GPH Humas Jurnalistik
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Detail Profil -->
+                    <div class="md:col-span-7 p-7 sm:p-10 lg:p-12">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="text-xs font-bold uppercase tracking-widest text-[#233686]">
+                                Koordinator &amp; Redaktur Utama
+                            </span>
+                        </div>
+
+                        <h3 class="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900">
+                            Athalah Hasan Al Ghifari
+                        </h3>
+
+                        <!-- Instagram Handle Badge -->
+                        <div class="mt-2.5">
+                            <a 
+                                href="https://www.instagram.com/athalahhsann__/" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center gap-2 text-sm font-semibold text-[#233686] hover:text-[#18255e] transition-colors group"
+                            >
+                                <span class="w-7 h-7 rounded-lg bg-[#eef2ff] flex items-center justify-center group-hover:bg-[#233686] group-hover:text-white transition-colors">
+                                    <i class="fa-brands fa-instagram"></i>
+                                </span>
+                                <span>@athalahhsann__</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60 group-hover:opacity-100"></i>
+                            </a>
+                        </div>
+
+                        <div class="w-12 h-1 bg-[#233686]/20 rounded-full my-5"></div>
+
+                        <!-- Deskripsi Singkat -->
+                        <p class="text-slate-600 text-base leading-relaxed">
+                            "Beliau adalah mantan anggota Humas jurnalistik GPH yang amanah dan kompeten dalam menyusun serta mempublikasi berita berita terkini mulai dari lingkup Ar-Rohmah hingga lingkup nasional yang seru dan menarik."
+                        </p>
+
+                        <!-- Tombol Aksi Langsung -->
+                        <div class="mt-7 pt-5 border-t border-slate-100 flex flex-wrap items-center gap-3">
+                            <a 
+                                href="https://www.instagram.com/athalahhsann__/" 
+                                target="_blank" 
+                                rel="noopener noreferrer"
+                                class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-[#233686] hover:bg-[#18255e] text-white text-sm font-semibold shadow-sm hover:shadow transition-all duration-200"
+                            >
+                                <i class="fa-brands fa-instagram text-base"></i>
+                                Kunjungi Instagram Redaktur
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== BAGIAN 3: KUMPULAN BERITA VETERNA TERKINI ==================== -->
+    <section id="berita" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Header Section -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#eef2ff] text-[#233686] text-xs font-bold uppercase tracking-wider mb-3">
+                        <i class="fa-solid fa-newspaper"></i>
+                        Arsip &amp; Publikasi Digital
+                    </div>
+                    <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900">
+                        Kumpulan Berita <span class="text-[#233686]">Veterna Terkini</span>
+                    </h2>
+                    <p class="mt-2.5 text-slate-600 text-base max-w-2xl">
+                        Akses langsung dokumen liputan dan rilis berita resmi angkatan Veterna 28. Anda dapat membaca pratinjau langsung di layar atau membuka dokumen Google Docs secara penuh.
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-2 text-xs font-semibold text-slate-500 bg-slate-100 px-4 py-2.5 rounded-xl">
+                    <i class="fa-solid fa-file-lines text-[#233686]"></i>
+                    <span>6 Dokumen Liputan Tersedia</span>
+                </div>
+            </div>
+
+            <!-- Grid 6 Kartu Berita Google Docs -->
+            <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Kartu berita dirender rapi melalui JavaScript agar interaktif dan mendukung modal preview -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== BAGIAN 4: KONTAK PENANGGUNG JAWAB ==================== -->
+    <section id="kontak" class="py-16 lg:py-20 bg-slate-50 border-t border-slate-200/70">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="rounded-3xl bg-gradient-to-r from-[#233686] via-[#2b42a1] to-[#18255e] p-8 sm:p-12 lg:p-14 text-white shadow-soft relative overflow-hidden">
+                
+                <!-- Pattern Dekoratif -->
+                <div class="absolute right-0 top-0 w-72 h-72 bg-white/5 rounded-full -translate-y-1/3 translate-x-1/4 pointer-events-none"></div>
+                <div class="absolute left-1/3 bottom-0 w-48 h-48 bg-blue-300/10 rounded-full translate-y-1/2 pointer-events-none"></div>
+
+                <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
+                    <div class="text-center lg:text-left max-w-2xl">
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 text-blue-100 text-xs font-semibold uppercase tracking-wider mb-3">
+                            <i class="fa-solid fa-headset"></i>
+                            Layanan Informasi &amp; Kirim Liputan
+                        </span>
+                        <h2 class="font-heading font-extrabold text-2xl sm:text-3xl lg:text-4xl text-white">
+                            Kontak Penanggung Jawab Veternews
+                        </h2>
+                        <p class="mt-3 text-blue-100/90 text-sm sm:text-base leading-relaxed">
+                            Punya informasi kegiatan angkatan, saran liputan, atau pertanyaan seputar publikasi berita? Hubungi langsung penanggung jawab kami, <strong class="text-white">Athalah Hasan Al Ghifari</strong> (<span class="underline decoration-blue-300">@athalahhsann__</span>).
+                        </p>
+                    </div>
+
+                    <div class="flex-shrink-0">
+                        <a 
+                            href="https://www.instagram.com/athalahhsann__/" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="inline-flex items-center gap-3 px-7 py-4 rounded-2xl bg-white text-[#233686] hover:bg-blue-50 font-heading font-bold text-base shadow-xl hover:-translate-y-1 transition-all duration-300"
+                        >
+                            <i class="fa-brands fa-instagram text-xl text-pink-600"></i>
+                            <span>Hubungi via Instagram</span>
+                            <i class="fa-solid fa-arrow-right text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== BAGIAN 5: MEDIA SOSIAL & FOOTER ==================== -->
+    <footer class="bg-[#233686] text-white pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/15">
+                
+                <!-- Kolom Brand Footer -->
+                <div class="md:col-span-5">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-12 h-12 rounded-xl bg-white/10 p-1.5 flex items-center justify-center border border-white/20">
+                            <img 
+                                src="https://res.cloudinary.com/oce0lebd/image/upload/v1796029544/logo_veterna_1.png" 
+                                alt="Logo Veterna" 
+                                class="w-full h-full object-contain"
+                                onerror="this.onerror=null; this.src='https://placehold.co/100x100/233686/ffffff?text=V28';"
+                            >
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-extrabold text-xl text-white">Veterna News</h3>
+                            <p class="text-xs text-blue-200">veternews • Veterna 28</p>
+                        </div>
+                    </div>
+                    <p class="mt-4 text-sm text-blue-100/80 leading-relaxed max-w-md">
+                        Wadah berita dan liputan terkini angkatan Veterna 28 SMA Ar-Rohmah Putra yang dikelola secara profesional, transparan, dan berintegritas.
+                    </p>
+                </div>
+
+                <!-- Kolom Navigasi Cepat -->
+                <div class="md:col-span-3">
+                    <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-blue-200 mb-4">
+                        Navigasi Cepat
+                    </h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#beranda" class="text-white/80 hover:text-white transition-colors">Beranda</a></li>
+                        <li><a href="#tentang" class="text-white/80 hover:text-white transition-colors">Tentang veternews</a></li>
+                        <li><a href="#penanggung-jawab" class="text-white/80 hover:text-white transition-colors">Penanggung Jawab</a></li>
+                        <li><a href="#berita" class="text-white/80 hover:text-white transition-colors">Kumpulan Berita</a></li>
+                        <li><a href="#kontak" class="text-white/80 hover:text-white transition-colors">Kontak Redaksi</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kolom Media Sosial Resmi -->
+                <div class="md:col-span-4">
+                    <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-blue-200 mb-4">
+                        Media Sosial Resmi
+                    </h4>
+                    <div class="space-y-3">
+                        <!-- Instagram Veterna -->
+                        <a 
+                            href="https://www.instagram.com/veterna28/" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="flex items-center gap-3.5 p-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/10 transition-all duration-200 group"
+                        >
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 flex items-center justify-center text-white shadow-sm">
+                                <i class="fa-brands fa-instagram text-lg"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="text-xs text-blue-200">Instagram Angkatan</div>
+                                <div class="text-sm font-bold text-white group-hover:underline">@veterna28</div>
+                            </div>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-blue-200"></i>
+                        </a>
+
+                        <!-- TikTok SMA Ar-Rohmah Putra -->
+                        <a 
+                            href="https://www.tiktok.com/@smaarrohmahputra" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="flex items-center gap-3.5 p-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/10 transition-all duration-200 group"
+                        >
+                            <div class="w-10 h-10 rounded-xl bg-slate-950 flex items-center justify-center text-white shadow-sm">
+                                <i class="fa-brands fa-tiktok text-lg"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="text-xs text-blue-200">TikTok Resmi</div>
+                                <div class="text-sm font-bold text-white group-hover:underline">@smaarrohmahputra</div>
+                            </div>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-blue-200"></i>
+                        </a>
+
+                        <!-- YouTube SMA Artra Malang -->
+                        <a 
+                            href="https://www.youtube.com/@smaartramalang" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="flex items-center gap-3.5 p-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/10 transition-all duration-200 group"
+                        >
+                            <div class="w-10 h-10 rounded-xl bg-red-600 flex items-center justify-center text-white shadow-sm">
+                                <i class="fa-brands fa-youtube text-lg"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="text-xs text-blue-200">YouTube Channel</div>
+                                <div class="text-sm font-bold text-white group-hover:underline">@smaartramalang</div>
+                            </div>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-blue-200"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Copyright Bar -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-blue-200/80">
+                <p>&copy; 2025 Veterna News (veternews) — Angkatan Veterna 28 SMA Ar-Rohmah Putra. web BY abhipraya damas - Hak Cipta Dilindungi.</p>
+                <p>Dikelola secara profesional &amp; transparan oleh Tim Jurnalistik Veterna.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL PRATINJAU DOKUMEN BERITA ==================== -->
+    <div id="doc-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/75 backdrop-blur-sm p-3 sm:p-6">
+        <div class="bg-white w-full max-w-5xl h-[88vh] rounded-3xl shadow-2xl flex flex-col overflow-hidden border border-slate-200 animate-fade-in">
+            <!-- Modal Header -->
+            <div class="px-5 py-4 bg-[#233686] text-white flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center flex-shrink-0">
+                        <i class="fa-solid fa-file-lines"></i>
+                    </div>
+                    <div class="truncate">
+                        <h3 id="modal-doc-title" class="font-heading font-bold text-sm sm:text-base truncate">
+                            Pratinjau Dokumen Berita Veterna
+                        </h3>
+                        <p class="text-xs text-blue-200">Google Docs Reader • Veterna News</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-2 flex-shrink-0">
+                    <a 
+                        id="modal-external-link" 
+                        href="https://docs.google.com/document/d/1TvtCANHagCABWp9aMVCBrFTwYVQEYHY_AgcgDSBpxTs/edit?usp=sharing" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition flex items-center gap-1.5"
+                    >
+                        <i class="fa-solid fa-up-right-from-square"></i>
+                        <span class="hidden sm:inline">Buka di Tab Baru</span>
+                    </a>
+                    <button id="close-modal-btn" aria-label="Tutup Pratinjau" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-red-500 text-white flex items-center justify-center transition">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Modal Body (Iframe Embed Google Docs) -->
+            <div class="flex-1 bg-slate-100 relative">
+                <iframe 
+                    id="doc-iframe"
+                    src="" 
+                    class="w-full h-full border-0"
+                    title="Pratinjau Dokumen Berita Veterna News"
+                    loading="lazy"
+                ></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT INTERAKTIF ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            /* 1. MOBILE MENU TOGGLE */
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                if (isHidden) {
+                    mobileMenu.classList.remove('hidden');
+                    menuIcon.classList.remove('fa-bars');
+                    menuIcon.classList.add('fa-xmark');
+                } else {
+                    mobileMenu.classList.add('hidden');
+                    menuIcon.classList.remove('fa-xmark');
+                    menuIcon.classList.add('fa-bars');
+                }
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    menuIcon.classList.remove('fa-xmark');
+                    menuIcon.classList.add('fa-bars');
+                });
+            });
+
+            /* 2. HERO IMAGE SLIDER (OTOMATIS + MANUAL) */
+            const slides = document.querySelectorAll('.slide-item');
+            const dots = document.querySelectorAll('.slider-dot');
+            const prevBtn = document.getElementById('prev-slide');
+            const nextBtn = document.getElementById('next-slide');
+            let currentSlide = 0;
+            let slideInterval;
+
+            function showSlide(index) {
+                if (index >= slides.length) currentSlide = 0;
+                else if (index < 0) currentSlide = slides.length - 1;
+                else currentSlide = index;
+
+                slides.forEach((slide, i) => {
+                    slide.classList.toggle('active', i === currentSlide);
+                });
+
+                dots.forEach((dot, i) => {
+                    if (i === currentSlide) {
+                        dot.classList.remove('w-2', 'bg-white/40');
+                        dot.classList.add('w-7', 'bg-white');
+                    } else {
+                        dot.classList.remove('w-7', 'bg-white');
+                        dot.classList.add('w-2', 'bg-white/40');
+                    }
+                });
+            }
+
+            function nextSlide() {
+                showSlide(currentSlide + 1);
+            }
+
+            function prevSlide() {
+                showSlide(currentSlide - 1);
+            }
+
+            function startAutoSlide() {
+                slideInterval = setInterval(nextSlide, 5000);
+            }
+
+            function resetAutoSlide() {
+                clearInterval(slideInterval);
+                startAutoSlide();
+            }
+
+            nextBtn.addEventListener('click', () => {
+                nextSlide();
+                resetAutoSlide();
+            });
+
+            prevBtn.addEventListener('click', () => {
+                prevSlide();
+                resetAutoSlide();
+            });
+
+            dots.forEach(dot => {
+                dot.addEventListener('click', () => {
+                    const idx = parseInt(dot.getAttribute('data-index'), 10);
+                    showSlide(idx);
+                    resetAutoSlide();
+                });
+            });
+
+            startAutoSlide();
+
+            /* 3. DATA & RENDER 6 KARTU BERITA GOOGLE DOCS */
+            const docEditUrl = "https://docs.google.com/document/d/1TvtCANHagCABWp9aMVCBrFTwYVQEYHY_AgcgDSBpxTs/edit?usp=sharing";
+            const docPreviewUrl = "https://docs.google.com/document/d/1TvtCANHagCABWp9aMVCBrFTwYVQEYHY_AgcgDSBpxTs/preview";
+
+            const newsItems = [
+                {
+                    id: 1,
+                    category: "Liputan Utama",
+                    date: "Edisi Terkini #01",
+                    title: "comming soon",
+                    summary: "belum di isi",
+                    url: docEditUrl,
+                    previewUrl: docPreviewUrl
+                },
+                {
+                    id: 2,
+                    category: "Kabar Ar-Rohmah",
+                    date: "Edisi Terkini #02",
+                    title: "Coming soon",
+                    summary: "belum di isi.",
+                    url: docEditUrl,
+                    previewUrl: docPreviewUrl
+                },
+                {
+                    id: 3,
+                    category: "Wawasan Nasional",
+                    date: "Edisi Terkini #03",
+                    title: "-",
+                    summary: "-",
+                    url: docEditUrl,
+                    previewUrl: docPreviewUrl
+                },
+                {
+                    id: 4,
+                    category: "Dokumentasi & Agenda",
+                    date: "Edisi Terkini #04",
+                    title: "-",
+                    summary: "-",
+                    url: docEditUrl,
+                    previewUrl: docPreviewUrl
+                },
+                {
+                    id: 5,
+                    category: "Prestasi & Inspirasi",
+                    date: "Edisi Terkini #05",
+                    title: "-",
+                    summary: "-",
+                    url: docEditUrl,
+                    previewUrl: docPreviewUrl
+                },
+                {
+                    id: 6,
+                    category: "Buletin Redaksi",
+                    date: "Edisi Terkini #06",
+                    title: "-",
+                    summary: "-",
+                    url: docEditUrl,
+                    previewUrl: docPreviewUrl
+                }
+            ];
+
+            const newsGrid = document.getElementById('news-grid');
+
+            newsItems.forEach((item) => {
+                const card = document.createElement('article');
+                card.className = "bg-white rounded-3xl border border-slate-200/80 shadow-card hover:shadow-soft hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between overflow-hidden group reveal";
+                
+                card.innerHTML = `
+                    <div>
+                        <!-- Mini Embed Visual Header -->
+                        <div class="relative h-44 bg-gradient-to-br from-[#233686] via-[#2b42a1] to-[#17245c] p-5 flex flex-col justify-between overflow-hidden">
+                            <div class="absolute right-0 bottom-0 opacity-10 text-white text-8xl translate-x-4 translate-y-4 pointer-events-none">
+                                <i class="fa-solid fa-file-word"></i>
+                            </div>
+                            
+                            <div class="flex items-center justify-between gap-2 relative z-10">
+                                <span class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-white text-xs font-semibold border border-white/20">
+                                    ${item.category}
+                                </span>
+                                <span class="text-xs font-medium text-blue-200">
+                                    ${item.date}
+                                </span>
+                            </div>
+
+                            <div class="relative z-10 flex items-center gap-2.5 text-white/90 text-xs font-medium">
+                                <div class="w-8 h-8 rounded-lg bg-white text-[#233686] flex items-center justify-center shadow-sm">
+                                    <i class="fa-solid fa-file-lines text-sm"></i>
+                                </div>
+                                <span>Dokumen Liputan Google Docs</span>
+                            </div>
+                        </div>
+
+                        <!-- Card Content -->
+                        <div class="p-6">
+                            <h3 class="font-heading font-bold text-lg text-slate-900 group-hover:text-[#233686] transition-colors leading-snug">
+                                ${item.title}
+                            </h3>
+                            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+                                ${item.summary}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card Actions -->
+                    <div class="px-6 pb-6 pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                        <button 
+                            type="button"
+                            data-title="${item.title}"
+                            data-preview="${item.previewUrl}"
+                            data-url="${item.url}"
+                            class="open-preview-btn flex-1 px-4 py-2.5 rounded-xl bg-[#eef2ff] hover:bg-[#233686] text-[#233686] hover:text-white font-semibold text-xs sm:text-sm transition-colors duration-200 flex items-center justify-center gap-2"
+                        >
+                            <i class="fa-regular fa-eye"></i>
+                            Pratinjau Web
+                        </button>
+                        <a 
+                            href="${item.url}" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            class="flex-1 px-4 py-2.5 rounded-xl bg-[#233686] hover:bg-[#18255e] text-white font-semibold text-xs sm:text-sm transition-colors duration-200 flex items-center justify-center gap-2 shadow-sm"
+                        >
+                            <span>Baca Dokumen</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </a>
+                    </div>
+                `;
+                newsGrid.appendChild(card);
+            });
+
+            /* 4. MODAL PRATINJAU GOOGLE DOCS */
+            const docModal = document.getElementById('doc-modal');
+            const docIframe = document.getElementById('doc-iframe');
+            const modalDocTitle = document.getElementById('modal-doc-title');
+            const modalExternalLink = document.getElementById('modal-external-link');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+
+            document.addEventListener('click', (e) => {
+                const btn = e.target.closest('.open-preview-btn');
+                if (btn) {
+                    const title = btn.getAttribute('data-title');
+                    const previewUrl = btn.getAttribute('data-preview');
+                    const externalUrl = btn.getAttribute('data-url');
+
+                    modalDocTitle.textContent = title;
+                    docIframe.src = previewUrl;
+                    modalExternalLink.href = externalUrl;
+
+                    docModal.classList.remove('hidden');
+                    docModal.classList.add('flex');
+                    document.body.style.overflow = 'hidden';
+                }
+            });
+
+            function closeDocModal() {
+                docModal.classList.add('hidden');
+                docModal.classList.remove('flex');
+                docIframe.src = "";
+                document.body.style.overflow = '';
+            }
+
+            closeModalBtn.addEventListener('click', closeDocModal);
+            docModal.addEventListener('click', (e) => {
+                if (e.target === docModal) closeDocModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !docModal.classList.contains('hidden')) {
+                    closeDocModal();
+                }
+            });
+
+            /* 5. SCROLL REVEAL ANIMATION */
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.12,
+                rootMargin: '0px 0px -40px 0px'
+            });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+        });
+    </script>
+</body>
+</html>
