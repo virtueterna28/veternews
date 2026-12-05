@@ -337,7 +337,7 @@
                     <div class="md:col-span-5 h-full bg-gradient-to-br from-[#233686] to-[#16235c] p-6 sm:p-8 flex flex-col items-center justify-center relative">
                         <div class="relative w-52 h-52 sm:w-60 sm:h-60 rounded-2xl overflow-hidden border-4 border-white/25 shadow-2xl">
                             <img 
-                                src="https://github.com/virtueterna28/GPH/blob/main/foto/IMG_9176.jpg?raw=true" 
+                                src="https://res.cloudinary.com/oce0lebd/image/upload/v1796451120/attalah.jpg" 
                                 alt="Athalah Hasan Al Ghifari - Penanggung Jawab Veternews" 
                                 class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
                                 onerror="this.onerror=null; this.src='https://placehold.co/500x500/233686/ffffff?text=Athalah+Hasan';"
@@ -582,7 +582,7 @@
 
             <!-- Copyright Bar -->
             <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-blue-200/80">
-                <p>&copy; 2025 Veterna News (veternews) — Angkatan Veterna 28 SMA Ar-Rohmah Putra. web BY abhipraya damas - Hak Cipta Dilindungi.</p>
+                <p>&copy; 2026 Veterna News (veternews) — Angkatan Veterna 28 SMA Ar-Rohmah Putra. web BY abhipraya damas - Hak Cipta Dilindungi.</p>
                 <p>Dikelola secara profesional &amp; transparan oleh Tim Jurnalistik Veterna.</p>
             </div>
         </div>
@@ -732,8 +732,32 @@
             startAutoSlide();
 
             /* 3. DATA & RENDER 6 KARTU BERITA GOOGLE DOCS */
-            const docEditUrl = "https://docs.google.com/document/d/1TvtCANHagCABWp9aMVCBrFTwYVQEYHY_AgcgDSBpxTs/edit?usp=sharing";
-            const docPreviewUrl = "https://docs.google.com/document/d/1TvtCANHagCABWp9aMVCBrFTwYVQEYHY_AgcgDSBpxTs/preview";
+            const docLinks = [
+                {
+                    url: "https://docs.google.com/document/d/1iUb4jhyUeBt3hJ52n04kVcr61J559BLXGuFmI9IzjIA/edit?tab=t.0",
+                    previewUrl: "https://docs.google.com/document/d/1iUb4jhyUeBt3hJ52n04kVcr61J559BLXGuFmI9IzjIA/preview"
+                },
+                {
+                    url: "https://docs.google.com/document/d/1qjJraGTtyynIMBqjzvbSQUOLrUQ0MQClfatncGkD6EI/edit?usp=drive_link",
+                    previewUrl: "https://docs.google.com/document/d/1qjJraGTtyynIMBqjzvbSQUOLrUQ0MQClfatncGkD6EI/preview"
+                },
+                {
+                    url: "https://docs.google.com/document/d/18Ma_UI-NjfiX6HczL7ZcLqdL-JiI4AOT49SRCep1qmI/edit?usp=drive_link",
+                    previewUrl: "https://docs.google.com/document/d/18Ma_UI-NjfiX6HczL7ZcLqdL-JiI4AOT49SRCep1qmI/preview"
+                },
+                {
+                    url: "https://docs.google.com/document/d/1c2xVLF0Sq3fwjxpwtgg-z8a3HKk50ACz_P6HItCEzHI/edit?usp=drive_link",
+                    previewUrl: "https://docs.google.com/document/d/1c2xVLF0Sq3fwjxpwtgg-z8a3HKk50ACz_P6HItCEzHI/preview"
+                },
+                {
+                    url: "https://docs.google.com/document/d/1zj43NqXp2P29JMhg4eCmWBRdPrm4F6uTcYpbZTNDjKE/edit?usp=drive_link",
+                    previewUrl: "https://docs.google.com/document/d/1zj43NqXp2P29JMhg4eCmWBRdPrm4F6uTcYpbZTNDjKE/preview"
+                },
+                {
+                    url: "https://docs.google.com/document/d/1kqWy_s_T6Jp0mT8IgR0IS9y64tlZNLjj0TctzaqRGJ0/edit?usp=drive_link",
+                    previewUrl: "https://docs.google.com/document/d/1kqWy_s_T6Jp0mT8IgR0IS9y64tlZNLjj0TctzaqRGJ0/preview"
+                }
+            ];
 
             const newsItems = [
                 {
@@ -742,8 +766,8 @@
                     date: "Edisi Terkini #01",
                     title: "comming soon",
                     summary: "belum di isi",
-                    url: docEditUrl,
-                    previewUrl: docPreviewUrl
+                    url: docLinks[0].url,
+                    previewUrl: docLinks[0].previewUrl
                 },
                 {
                     id: 2,
@@ -751,8 +775,8 @@
                     date: "Edisi Terkini #02",
                     title: "Coming soon",
                     summary: "belum di isi.",
-                    url: docEditUrl,
-                    previewUrl: docPreviewUrl
+                    url: docLinks[1].url,
+                    previewUrl: docLinks[1].previewUrl
                 },
                 {
                     id: 3,
@@ -760,8 +784,8 @@
                     date: "Edisi Terkini #03",
                     title: "-",
                     summary: "-",
-                    url: docEditUrl,
-                    previewUrl: docPreviewUrl
+                    url: docLinks[2].url,
+                    previewUrl: docLinks[2].previewUrl
                 },
                 {
                     id: 4,
@@ -769,8 +793,8 @@
                     date: "Edisi Terkini #04",
                     title: "-",
                     summary: "-",
-                    url: docEditUrl,
-                    previewUrl: docPreviewUrl
+                    url: docLinks[3].url,
+                    previewUrl: docLinks[3].previewUrl
                 },
                 {
                     id: 5,
@@ -778,8 +802,8 @@
                     date: "Edisi Terkini #05",
                     title: "-",
                     summary: "-",
-                    url: docEditUrl,
-                    previewUrl: docPreviewUrl
+                    url: docLinks[4].url,
+                    previewUrl: docLinks[4].previewUrl
                 },
                 {
                     id: 6,
@@ -787,8 +811,8 @@
                     date: "Edisi Terkini #06",
                     title: "-",
                     summary: "-",
-                    url: docEditUrl,
-                    previewUrl: docPreviewUrl
+                    url: docLinks[5].url,
+                    previewUrl: docLinks[5].previewUrl
                 }
             ];
 
