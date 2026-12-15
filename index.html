@@ -1,946 +1,1218 @@
-<!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+ <!DOCTYPE html>
+<html lang="id" class="h-full">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Veterna News</title>
+    <title>V-Cloud </title>
+    <link rel="icon" type="image/png" href="https://i.ibb.co.com/1Wbm2TX/STICKER-VETERNA-removebg-preview.png">
     
-    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
+    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Font Awesome Icons -->
+    <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Google Fonts (Plus Jakarta Sans & Amiri for Arabic) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
 
-    <!-- Konfigurasi Warna & Tipografi Kustom Tailwind -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        veterna: {
-                            DEFAULT: '#233686',
-                            dark: '#18255e',
-                            light: '#324bb3',
-                            soft: '#eef2ff',
-                            accent: '#3b82f6'
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        heading: ['Plus Jakarta Sans', 'sans-serif'],
-                    },
-                    boxShadow: {
-                        'soft': '0 10px 40px -10px rgba(35, 54, 134, 0.12)',
-                        'card': '0 4px 20px -2px rgba(15, 23, 42, 0.06)',
-                    }
-                }
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .font-arabic {
+            font-family: 'Amiri', serif;
+        }
+        /* Glassmorphism custom styling */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .glass-inner {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #059669;
+            border-radius: 4px;
+        }
+        /* Custom animations */
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 0.35; transform: scale(1.05); }
+        }
+        .animate-pulse-glow {
+            animation: pulseGlow 6s infinite ease-in-out;
+        }
+
+        /* Royal blue-and-gold theme, enabled by default on the page. */
+        body.royal-theme {
+            background-color: #06142e;
+            background-image: linear-gradient(135deg, #06142e 0%, #102e5b 48%, #a87512 100%);
+            background-attachment: fixed;
+            --royal-gold: #f4c95d;
+            --royal-blue: #173f76;
+            --royal-border: rgba(244, 201, 93, 0.38);
+        }
+        body.royal-theme > .fixed:first-child img {
+            opacity: 0.78;
+            filter: brightness(0.88) saturate(0.95);
+        }
+        body.royal-theme > .fixed:first-child > .absolute.inset-0 {
+            background: linear-gradient(135deg, rgba(4, 15, 39, 0.62), rgba(16, 46, 91, 0.42) 52%, rgba(112, 74, 9, 0.34));
+        }
+        .royal-texture {
+            opacity: 0;
+            background-image:
+                radial-gradient(ellipse at 50% 0%, rgba(255, 226, 143, 0.18), transparent 48%),
+                repeating-linear-gradient(45deg, rgba(244, 201, 93, 0.075) 0 1px, transparent 1px 34px),
+                repeating-linear-gradient(-45deg, rgba(244, 201, 93, 0.055) 0 1px, transparent 1px 34px);
+            background-size: auto, 48px 48px, 48px 48px;
+            background-position: 0 0, 0 0, 0 0;
+            mix-blend-mode: screen;
+        }
+        body.royal-theme .royal-texture {
+            opacity: 0.42;
+        }
+        body.royal-theme .royal-texture::before,
+        body.royal-theme .royal-texture::after {
+            content: "";
+            position: absolute;
+            inset: -20%;
+            pointer-events: none;
+        }
+        body.royal-theme .royal-texture::before {
+            background:
+                radial-gradient(ellipse at 18% 18%, rgba(255, 220, 116, 0.22), transparent 32%),
+                radial-gradient(ellipse at 82% 76%, rgba(244, 201, 93, 0.18), transparent 34%),
+                linear-gradient(115deg, transparent 35%, rgba(255, 226, 143, 0.12) 48%, transparent 61%);
+            background-size: auto, auto, 220% 100%;
+            animation: royalLightSweep 14s ease-in-out infinite alternate;
+        }
+        body.royal-theme .royal-texture::after {
+            inset: 8%;
+            border: 1px solid rgba(244, 201, 93, 0.13);
+            border-radius: 48% 52% 42% 58%;
+            box-shadow: inset 0 0 90px rgba(244, 201, 93, 0.08), 0 0 70px rgba(244, 201, 93, 0.06);
+            transform: rotate(-12deg) scale(1.2);
+        }
+        @keyframes royalLightSweep {
+            from { background-position: 0 0, 0 0, 100% 0; }
+            to { background-position: 0 0, 0 0, 0 0; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .royal-texture { transition: none; }
+            body.royal-theme .royal-texture::before { animation: none; }
+        }
+        body.royal-theme > .fixed:first-child > .absolute.rounded-full {
+            background-color: rgba(244, 201, 93, 0.24);
+        }
+        body.royal-theme .glass-card {
+            background: linear-gradient(145deg, rgba(9, 27, 58, 0.94), rgba(23, 63, 118, 0.88) 60%, rgba(109, 77, 19, 0.76));
+            border-color: var(--royal-border);
+            box-shadow: 0 24px 70px rgba(1, 8, 24, 0.55), 0 0 30px rgba(244, 201, 93, 0.08);
+        }
+        body.royal-theme .glass-inner {
+            background: linear-gradient(120deg, rgba(19, 54, 100, 0.62), rgba(111, 79, 20, 0.28));
+            border-color: rgba(244, 201, 93, 0.22);
+        }
+        body.royal-theme .text-emerald-400,
+        body.royal-theme .text-emerald-300,
+        body.royal-theme .text-emerald-200,
+        body.royal-theme .text-teal-400 {
+            color: #f4c95d !important;
+        }
+        body.royal-theme .border-emerald-500\/20,
+        body.royal-theme .border-emerald-500\/30 {
+            border-color: rgba(244, 201, 93, 0.38) !important;
+        }
+        body.royal-theme .bg-emerald-500,
+        body.royal-theme .bg-emerald-600,
+        body.royal-theme button[type="submit"] {
+            background-image: linear-gradient(110deg, #173f76, #2863a5 54%, #d5a52c) !important;
+            color: #fff !important;
+            border-color: rgba(244, 201, 93, 0.48) !important;
+        }
+        body.royal-theme button:not([type="submit"]):not(#theme-toggle) {
+            border-color: rgba(244, 201, 93, 0.28);
+        }
+        body.royal-theme a:not([href]) {
+            color: #f4c95d;
+        }
+        body.royal-theme footer {
+            background: linear-gradient(90deg, rgba(5, 18, 43, 0.96), rgba(23, 63, 118, 0.92), rgba(84, 59, 14, 0.92));
+            border-color: rgba(244, 201, 93, 0.22);
+        }
+        body.royal-theme input {
+            border-color: rgba(244, 201, 93, 0.3);
+        }
+        body.royal-theme input:focus {
+            --tw-ring-color: #f4c95d;
+            border-color: #f4c95d;
+        }
+        body.royal-theme [role="tablist"] button {
+            border-color: rgba(244, 201, 93, 0.35);
+        }
+        body.royal-theme [role="tablist"] button[aria-selected="true"] {
+            background-image: linear-gradient(110deg, #173f76, #2863a5 54%, #d5a52c) !important;
+            color: #fff !important;
+            border-color: rgba(244, 201, 93, 0.58) !important;
+            box-shadow: 0 8px 24px rgba(2, 10, 28, 0.35), 0 0 18px rgba(244, 201, 93, 0.12);
+        }
+        body.royal-theme ::selection {
+            background: #f4c95d;
+            color: #102e5b;
+        }
+        body.royal-theme ::-webkit-scrollbar-track {
+            background: #081a37;
+        }
+        body.royal-theme ::-webkit-scrollbar-thumb {
+            background: linear-gradient(#f4c95d, #b88721);
+            border: 1px solid #173f76;
+        }
+        #theme-toggle,
+        #royal-music-toggle {
+            color: #f4c95d;
+            border: 1px solid rgba(244, 201, 93, 0.5);
+            background: linear-gradient(135deg, rgba(23, 63, 118, 0.95), rgba(120, 83, 16, 0.9));
+            box-shadow: 0 6px 20px rgba(1, 8, 24, 0.35);
+        }
+        #theme-toggle:hover,
+        #royal-music-toggle:hover {
+            filter: brightness(1.18);
+            transform: translateY(-1px);
+        }
+        body:not(.royal-theme) #theme-toggle,
+        body:not(.royal-theme) #royal-music-toggle {
+            color: #e2e8f0;
+            background: rgba(15, 23, 42, 0.85);
+            border-color: rgba(255, 255, 255, 0.18);
+        }
+        #royal-music-toggle[aria-pressed="true"] {
+            box-shadow: 0 0 0 2px rgba(244, 201, 93, 0.18), 0 0 22px rgba(244, 201, 93, 0.35);
+        }
+        #royal-music-icon { transition: transform 250ms ease; }
+        #royal-music-toggle[aria-pressed="true"] #royal-music-icon {
+            animation: musicNote 1.2s ease-in-out infinite alternate;
+        }
+        @keyframes musicNote {
+            to { transform: translateY(-2px) rotate(12deg); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #royal-music-icon { animation: none !important; }
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            #royal-music-toggle { transition: transform 180ms ease, filter 180ms ease, box-shadow 250ms ease; }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            #theme-toggle { transition: transform 180ms ease, filter 180ms ease, background 250ms ease; }
+        }
+
+        /* Royal blue-and-gold interactions across every tab. */
+        body.royal-theme [role="tabpanel"]:not(.hidden) {
+            animation: royalPanelEnter 450ms ease both;
+        }
+        @keyframes royalPanelEnter {
+            from { opacity: 0; transform: translateY(12px) scale(0.99); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        body.royal-theme .glass-card,
+        body.royal-theme .glass-inner,
+        body.royal-theme [role="tablist"] button,
+        body.royal-theme main button:not(#theme-toggle) {
+            transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease, filter 220ms ease;
+        }
+        body.royal-theme .glass-inner:hover {
+            transform: translateY(-2px);
+            border-color: rgba(244, 201, 93, 0.55);
+            box-shadow: 0 12px 28px rgba(1, 8, 24, 0.28), 0 0 18px rgba(244, 201, 93, 0.1);
+        }
+        body.royal-theme [role="tablist"] button:hover,
+        body.royal-theme main button:not(#theme-toggle):hover {
+            transform: translateY(-2px);
+            filter: brightness(1.12);
+            box-shadow: 0 10px 24px rgba(1, 8, 24, 0.35), 0 0 16px rgba(244, 201, 93, 0.14);
+        }
+        body.royal-theme button:focus-visible,
+        body.royal-theme a:focus-visible,
+        body.royal-theme input:focus-visible {
+            outline: 2px solid #f4c95d;
+            outline-offset: 3px;
+        }
+        body.royal-theme #theme-toggle-icon {
+            transition: transform 350ms ease;
+        }
+        body.royal-theme #theme-toggle:hover #theme-toggle-icon {
+            transform: rotate(-18deg) scale(1.18);
+        }
+        body.royal-theme .fixed:first-child > .absolute.rounded-full {
+            animation: royalGlow 7s ease-in-out infinite alternate;
+        }
+        @keyframes royalGlow {
+            from { opacity: 0.55; transform: scale(0.94); }
+            to { opacity: 1; transform: scale(1.08); }
+        }
+        /* Extra royal polish: metallic headings, glowing cards, and a crown-button sparkle. */
+        body.royal-theme main h1,
+        body.royal-theme main h2 {
+            background: linear-gradient(100deg, #fff4c2 0%, #f4c95d 42%, #fff9df 68%, #d5a52c 100%);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: royalTextShine 7s linear infinite;
+        }
+        @keyframes royalTextShine {
+            to { background-position: 220% center; }
+        }
+        body.royal-theme .glass-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 28px 78px rgba(1, 8, 24, 0.62), 0 0 34px rgba(244, 201, 93, 0.16);
+        }
+        body.royal-theme .glass-inner {
+            position: relative;
+            overflow: hidden;
+        }
+        body.royal-theme .glass-inner::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background: linear-gradient(115deg, transparent 20%, rgba(255, 244, 194, 0.08) 48%, transparent 72%);
+            transform: translateX(-120%);
+            transition: transform 700ms ease;
+        }
+        body.royal-theme .glass-inner:hover::after {
+            transform: translateX(120%);
+        }
+        body.royal-theme #theme-toggle {
+            position: relative;
+            overflow: hidden;
+        }
+        body.royal-theme #theme-toggle-icon {
+            animation: crownFloat 2.8s ease-in-out infinite;
+        }
+        @keyframes crownFloat {
+            0%, 100% { transform: translateY(0) rotate(-4deg); }
+            50% { transform: translateY(-3px) rotate(4deg); }
+        }
+        body.royal-theme #theme-toggle::after {
+            content: "";
+            position: absolute;
+            top: -60%;
+            left: -45%;
+            width: 35%;
+            height: 220%;
+            background: rgba(255, 249, 223, 0.2);
+            transform: rotate(28deg);
+            transition: left 500ms ease;
+            pointer-events: none;
+        }
+        body.royal-theme #theme-toggle:hover::after {
+            left: 120%;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            body.royal-theme *, body.royal-theme *::before, body.royal-theme *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
             }
         }
-    </script>
-
-    <!-- CSS kustom -->
-    <link rel="stylesheet" href="styles.css">
+        #loading-screen {
+            background: radial-gradient(circle at center, rgba(23, 63, 118, 0.98), rgba(4, 15, 39, 0.99) 70%);
+            transition: opacity 350ms ease, visibility 350ms ease;
+        }
+        #loading-screen.is-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        #loading-spinner {
+            animation: loadingSpin 1s linear infinite;
+        }
+        @keyframes loadingSpin {
+            to { transform: rotate(360deg); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #loading-screen, #loading-spinner { transition: none; animation: none; }
+        }
+    </style>
 </head>
-<body class="antialiased selection:bg-[#233686] selection:text-white">
+<body class="royal-theme bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-emerald-500 selection:text-white antialiased">
 
-    <!-- ==================== HEADER & NAVIGATION BAR ==================== -->
-    <header id="navbar" class="sticky top-0 z-50 bg-[#233686] text-white shadow-lg transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
-                
-                <!-- Brand & Logo -->
-                <a href="#beranda" class="flex items-center gap-3.5 group focus:outline-none">
-                    <div class="w-11 h-11 rounded-xl bg-white/10 backdrop-blur-sm p-1.5 flex items-center justify-center border border-white/20 group-hover:scale-105 transition-transform duration-300">
-                        <img 
-                            src="https://res.cloudinary.com/oce0lebd/image/upload/v1796029544/logo_veterna_1.png" 
-                            alt="Logo Veterna 28" 
-                            class="w-full h-full object-contain"
-                            onerror="this.onerror=null; this.src='https://placehold.co/100x100/233686/ffffff?text=V28';"
-                        >
-                    </div>
-                    <div class="flex flex-col">
-                        <span class="font-heading font-extrabold text-lg sm:text-xl tracking-tight leading-none text-white">
-                            Veterna News
-                        </span>
-                        <span class="text-xs font-medium text-blue-200 tracking-wider uppercase mt-0.5">
-                            Veterna 28 SMA Ar-Rohmah Putra
-                        </span>
-                    </div>
-                </a>
-
-                <!-- Desktop Navigation Menu -->
-                <nav class="hidden md:flex items-center space-x-1 lg:space-x-2">
-                    <a href="#beranda" class="px-4 py-2 rounded-xl text-sm font-medium text-white/90 hover:text-white hover:bg-white/10 transition-all duration-200">
-                        Beranda
-                    </a>
-                    <a href="#tentang" class="px-4 py-2 rounded-xl text-sm font-medium text-white/90 hover:text-white hover:bg-white/10 transition-all duration-200">
-                        Tentang
-                    </a>
-                    <a href="#penanggung-jawab" class="px-4 py-2 rounded-xl text-sm font-medium text-white/90 hover:text-white hover:bg-white/10 transition-all duration-200">
-                        Penanggung Jawab
-                    </a>
-                    <a href="#berita" class="px-4 py-2 rounded-xl text-sm font-medium text-white/90 hover:text-white hover:bg-white/10 transition-all duration-200">
-                        Berita Terkini
-                    </a>
-                    <a href="#kontak" class="ml-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-white text-[#233686] hover:bg-blue-50 shadow-sm hover:shadow transition-all duration-200">
-                        Kontak & Sosmed
-                    </a>
-                </nav>
-
-                <!-- Mobile Hamburger Button -->
-                <button id="mobile-menu-btn" aria-label="Buka Menu Navigasi" class="md:hidden p-2.5 rounded-xl text-white hover:bg-white/10 focus:outline-none transition-colors">
-                    <i id="menu-icon" class="fa-solid fa-bars text-xl"></i>
-                </button>
-            </div>
+    <div id="loading-screen" class="fixed inset-0 z-[100] flex flex-col items-center justify-center text-center" role="status" aria-live="polite" aria-label="Memuat V-Cloud">
+        <div class="mb-5 flex h-20 w-20 items-center justify-center rounded-full border border-amber-300/50 bg-blue-950/70 text-amber-300 shadow-xl shadow-amber-500/10">
+            <i id="loading-spinner" class="fa-solid fa-crown text-3xl" aria-hidden="true"></i>
         </div>
-
-        <!-- Mobile Dropdown Navigation -->
-        <div id="mobile-menu" class="hidden md:hidden bg-[#1b2a6b] border-t border-white/10 px-4 pt-3 pb-5 space-y-1.5">
-            <a href="#beranda" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-white/10 transition">Beranda</a>
-            <a href="#tentang" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-white/10 transition">Tentang veternews</a>
-            <a href="#penanggung-jawab" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-white/10 transition">Penanggung Jawab</a>
-            <a href="#berita" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-white/10 transition">Kumpulan Berita</a>
-            <a href="#kontak" class="mobile-link block px-4 py-3 mt-2 rounded-xl text-base font-semibold bg-white text-[#233686] text-center">Kontak & Media Sosial</a>
-        </div>
-    </header>
-
-    <!-- ==================== HERO SECTION & IMAGE SLIDER ==================== -->
-    <section id="beranda" class="relative w-full h-[85vh] min-h-[560px] max-h-[820px] overflow-hidden bg-[#142052]">
-        
-        <!-- Slider Container -->
-        <div id="hero-slider" class="absolute inset-0 w-full h-full">
-            <!-- Slide 1 -->
-            <div class="slide-item active absolute inset-0 w-full h-full">
-                <img 
-                    src="https://res.cloudinary.com/oce0lebd/image/upload/v1796179234/anggota_veternitirs-100kb.jpg" 
-                    alt="Kebersamaan Angkatan Veterna 28 - Slide 1" 
-                    class="w-full h-full object-cover object-center"
-                    onerror="this.onerror=null; this.src='https://placehold.co/1600x900/233686/ffffff?text=Veterna+28+SMA+Ar-Rohmah+Putra';"
-                >
-            </div>
-            <!-- Slide 2 -->
-            <div class="slide-item absolute inset-0 w-full h-full">
-                <img 
-                    src="https://res.cloudinary.com/oce0lebd/image/upload/v1796029877/DSC09178-300kb.jpg" 
-                    alt="Dokumentasi Angkatan Veterna 28 - Slide 2" 
-                    class="w-full h-full object-cover object-center"
-                    onerror="this.onerror=null; this.src='https://placehold.co/1600x900/1b2a6b/ffffff?text=Liputan+Terkini+Veterna+28';"
-                >
-            </div>
-            <!-- Slide 3 -->
-            <div class="slide-item absolute inset-0 w-full h-full">
-                <img 
-                    src="https://res.cloudinary.com/oce0lebd/image/upload/v1796046357/ko-100kb.jpg" 
-                    alt="Kegiatan Coban Talun Veterna 28 - Slide 3" 
-                    class="w-full h-full object-cover object-center"
-                    onerror="this.onerror=null; this.src='https://placehold.co/1600x900/233686/ffffff?text=Coban+Talun+Veterna+28';"
-                >
-            </div>
-            <!-- Slide 4 -->
-            <div class="slide-item absolute inset-0 w-full h-full">
-                <img 
-                    src="https://res.cloudinary.com/oce0lebd/image/upload/v1796046357/Cuplikan_layar_2026-11-14_130750-100kb.jpg" 
-                    alt="Momen Angkatan Veterna 28 - Slide 4" 
-                    class="w-full h-full object-cover object-center"
-                    onerror="this.onerror=null; this.src='https://placehold.co/1600x900/1b2a6b/ffffff?text=Solidaritas+Veterna+28';"
-                >
-            </div>
-            <!-- Slide 5 -->
-            <div class="slide-item absolute inset-0 w-full h-full">
-                <img 
-                    src="https://res.cloudinary.com/oce0lebd/image/upload/v1796046358/Screenshot_20260106-164429-100kb.jpg" 
-                    alt="Generasi Unggul Veterna 28 - Slide 5" 
-                    class="w-full h-full object-cover object-center"
-                    onerror="this.onerror=null; this.src='https://placehold.co/1600x900/233686/ffffff?text=Veterna+News+Official';"
-                >
-            </div>
-        </div>
-
-        <!-- Gradient Overlay Biru Tua Elegan -->
-        <div class="absolute inset-0 bg-gradient-to-b from-[#233686]/80 via-[#152259]/75 to-[#0f172a]/90 z-10"></div>
-
-        <!-- Hero Content -->
-        <div class="relative z-20 h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center justify-center text-center">
-            
-            <!-- Logo Veterna Badge -->
-            <div class="mb-5 p-3 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 shadow-2xl animate-fade-in">
-                <img 
-                    src="https://res.cloudinary.com/oce0lebd/image/upload/v1796029544/logo_veterna_1.png" 
-                    alt="Logo Resmi Veterna" 
-                    class="w-20 h-20 sm:w-24 sm:h-24 object-contain"
-                    onerror="this.onerror=null; this.src='https://placehold.co/120x120/233686/ffffff?text=VETERNA';"
-                >
-            </div>
-
-            <!-- Pill Tagline -->
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-blue-100 text-xs sm:text-sm font-medium mb-4">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                Portal Jurnalistik veterna
-            </div>
-
-            <!-- Main Heading -->
-            <h1 class="font-heading font-extrabold text-3xl sm:text-5xl lg:text-6xl text-white tracking-tight max-w-4xl leading-tight">
-                Veterna News <span class="text-blue-300 font-bold">(veternews)</span>
-            </h1>
-
-            <!-- Subtitle -->
-            <p class="mt-4 text-base sm:text-lg lg:text-xl text-blue-100/90 max-w-2xl font-normal leading-relaxed">
-                Portal Berita &amp; Liputan Terkini Angkatan Veterna 28 SMA Ar-Rohmah Putra. Menyajikan informasi aktual, terpercaya, dan inspiratif.
-            </p>
-
-            <!-- CTA Buttons -->
-            <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
-                <a href="#berita" class="px-7 py-3.5 rounded-2xl bg-white text-[#233686] font-heading font-bold text-sm sm:text-base shadow-lg hover:bg-blue-50 hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-2.5">
-                    <i class="fa-regular fa-newspaper"></i>
-                    Baca Berita Terkini
-                </a>
-                <a href="#tentang" class="px-7 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white backdrop-blur-md border border-white/25 font-heading font-semibold text-sm sm:text-base hover:-translate-y-0.5 transition-all duration-300">
-                    Kenali Veternews
-                </a>
-            </div>
-        </div>
-
-        <!-- Slider Navigation Arrows -->
-        <button id="prev-slide" aria-label="Slide Sebelumnya" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur-md border border-white/25 text-white flex items-center justify-center transition-all duration-200 focus:outline-none">
-            <i class="fa-solid fa-chevron-left"></i>
-        </button>
-        <button id="next-slide" aria-label="Slide Berikutnya" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur-md border border-white/25 text-white flex items-center justify-center transition-all duration-200 focus:outline-none">
-            <i class="fa-solid fa-chevron-right"></i>
-        </button>
-
-        <!-- Slider Indicators (Dots) -->
-        <div id="slider-dots" class="absolute bottom-6 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2.5 bg-black/25 backdrop-blur-md px-4 py-2 rounded-full border border-white/15">
-            <button data-index="0" aria-label="Slide 1" class="slider-dot w-7 h-2 rounded-full bg-white transition-all duration-300"></button>
-            <button data-index="1" aria-label="Slide 2" class="slider-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white/75 transition-all duration-300"></button>
-            <button data-index="2" aria-label="Slide 3" class="slider-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white/75 transition-all duration-300"></button>
-            <button data-index="3" aria-label="Slide 4" class="slider-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white/75 transition-all duration-300"></button>
-            <button data-index="4" aria-label="Slide 5" class="slider-dot w-2 h-2 rounded-full bg-white/40 hover:bg-white/75 transition-all duration-300"></button>
-        </div>
-    </section>
-
-    <!-- ==================== BAGIAN 1: TENTANG VETERNEWS ==================== -->
-    <section id="tentang" class="py-20 lg:py-28 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-                
-                <!-- Kolom Kiri: Deskripsi & Nilai Utama -->
-                <div class="lg:col-span-6 reveal">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#eef2ff] text-[#233686] text-xs font-bold uppercase tracking-wider mb-4">
-                        <i class="fa-solid fa-circle-info"></i>
-                        Profil jurnalistik Angkatan
-                    </div>
-                    
-                    <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900 leading-tight">
-                        Tentang <span class="text-[#233686]">veternews</span>
-                    </h2>
-                    
-                    <div class="w-16 h-1.5 bg-[#233686] rounded-full mt-4 mb-6"></div>
-
-                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
-                        <strong class="text-slate-900 font-semibold">Veterna News (veternews)</strong> adalah halaman yang berfungsi sebagai wadah berita dan liputan terkini dari angkatan <strong class="text-[#233686] font-semibold">Veterna 28 SMA Ar-Rohmah Putra</strong> yang dikelola secara profesional dan transparan.
-                    </p>
-                    
-                    <p class="mt-4 text-slate-600 text-base leading-relaxed">
-                        Hadir sebagai jembatan informasi yang menghubungkan seluruh elemen angkatan, santri, maupun masyarakat luas dengan dinamika kegiatan, prestasi, serta wawasan aktual secara berimbang.
-                    </p>
-
-                    <!-- Highlight Cards -->
-                    <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 hover:border-[#233686]/30 transition-colors">
-                            <div class="w-10 h-10 rounded-xl bg-[#233686] text-white flex items-center justify-center mb-3">
-                                <i class="fa-solid fa-award"></i>
-                            </div>
-                            <h3 class="font-heading font-bold text-slate-900 text-sm">Profesional</h3>
-                            <p class="text-xs text-slate-500 mt-1">Penyusunan liputan terstruktur dengan standar jurnalistik pelajar.</p>
-                        </div>
-
-                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 hover:border-[#233686]/30 transition-colors">
-                            <div class="w-10 h-10 rounded-xl bg-[#233686] text-white flex items-center justify-center mb-3">
-                                <i class="fa-solid fa-shield-halved"></i>
-                            </div>
-                            <h3 class="font-heading font-bold text-slate-900 text-sm">Transparan</h3>
-                            <p class="text-xs text-slate-500 mt-1">Informasi terbuka, faktual, dan dapat dipertanggungjawabkan.</p>
-                        </div>
-
-                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 hover:border-[#233686]/30 transition-colors">
-                            <div class="w-10 h-10 rounded-xl bg-[#233686] text-white flex items-center justify-center mb-3">
-                                <i class="fa-solid fa-bolt"></i>
-                            </div>
-                            <h3 class="font-heading font-bold text-slate-900 text-sm">Aktual</h3>
-                            <p class="text-xs text-slate-500 mt-1">Liputan hangat seputar Ar-Rohmah hingga isu nasional.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Kolom Kanan: Gambar Dokumentasi -->
-                <div class="lg:col-span-6 reveal">
-                    <div class="relative group">
-                        <!-- Dekorasi Latar Belakang Biru Tua -->
-                        <div class="absolute -inset-3 bg-gradient-to-tr from-[#233686] to-blue-400 rounded-3xl opacity-15 group-hover:opacity-25 blur-lg transition-opacity duration-500"></div>
-                        
-                        <div class="relative rounded-3xl overflow-hidden shadow-soft border-4 border-white bg-slate-100">
-                            <img 
-                                src="https://res.cloudinary.com/oce0lebd/image/upload/v1796179234/anggota_veternitirs-100kb.jpg" 
-                                alt="Tim dan Aktivitas Jurnalistik Veterna 28" 
-                                class="w-full h-[360px] sm:h-[440px] object-cover object-center group-hover:scale-105 transition-transform duration-700"
-                                onerror="this.onerror=null; this.src='https://placehold.co/800x600/233686/ffffff?text=Dokumentasi+Veterna+28';"
-                            >
-                            <!-- Caption Overlay Bawah -->
-                            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#142052]/90 via-[#142052]/50 to-transparent p-6">
-                                <span class="inline-block px-3 py-1 rounded-lg bg-white/20 backdrop-blur-md text-white text-xs font-semibold">
-                                    Dokumentasi Angkatan Veterna 28
-                                </span>
-                                <p class="text-white/90 text-sm mt-1.5 font-medium">
-                                    SMA Ar-Rohmah Putra Islamic Boarding School, Malang
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== BAGIAN 2: PENANGGUNG JAWAB VETERNEWS ==================== -->
-    <section id="penanggung-jawab" class="py-20 lg:py-24 bg-[#f1f5f9] relative overflow-hidden">
-        <!-- Ornamen Latar Halus -->
-        <div class="absolute top-0 right-0 w-96 h-96 bg-[#233686]/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none"></div>
-        <div class="absolute bottom-0 left-0 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2 pointer-events-none"></div>
-
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            
-            <!-- Header Section -->
-            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
-                <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white text-[#233686] text-xs font-bold uppercase tracking-wider shadow-sm mb-3">
-                    <i class="fa-solid fa-user-tie"></i>
-                    Redaksi &amp; Pengelola
-                </span>
-                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900">
-                    Penanggung Jawab <span class="text-[#233686]">Veternews</span>
-                </h2>
-                <p class="mt-3 text-slate-600 text-sm sm:text-base">
-                    Sosok di balik kurasi, penyusunan, dan publikasi berita resmi angkatan Veterna 28.
-                </p>
-            </div>
-
-            <!-- Profile Card -->
-            <div class="bg-white rounded-3xl shadow-soft border border-slate-200/70 overflow-hidden reveal">
-                <div class="grid grid-cols-1 md:grid-cols-12 items-center">
-                    
-                    <!-- Foto Profil -->
-                    <div class="md:col-span-5 h-full bg-gradient-to-br from-[#233686] to-[#16235c] p-6 sm:p-8 flex flex-col items-center justify-center relative">
-                        <div class="relative w-52 h-52 sm:w-60 sm:h-60 rounded-2xl overflow-hidden border-4 border-white/25 shadow-2xl">
-                            <img 
-                                src="https://res.cloudinary.com/oce0lebd/image/upload/v1796451120/attalah.jpg" 
-                                alt="Athalah Hasan Al Ghifari - Penanggung Jawab Veternews" 
-                                class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
-                                onerror="this.onerror=null; this.src='https://placehold.co/500x500/233686/ffffff?text=Athalah+Hasan';"
-                            >
-                        </div>
-                        <div class="mt-4 text-center">
-                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-white text-xs font-medium backdrop-blur-sm">
-                                <i class="fa-solid fa-pen-nib text-blue-300"></i>
-                                mantan GPH Humas Jurnalistik
-                            </span>
-                        </div>
-                    </div>
-
-                    <!-- Detail Profil -->
-                    <div class="md:col-span-7 p-7 sm:p-10 lg:p-12">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                            <span class="text-xs font-bold uppercase tracking-widest text-[#233686]">
-                                Koordinator &amp; Redaktur Utama
-                            </span>
-                        </div>
-
-                        <h3 class="font-heading font-extrabold text-2xl sm:text-3xl text-slate-900">
-                            Athalah Hasan Al Ghifari
-                        </h3>
-
-                        <!-- Instagram Handle Badge -->
-                        <div class="mt-2.5">
-                            <a 
-                                href="https://www.instagram.com/athalahhsann__/" 
-                                target="_blank" 
-                                rel="noopener noreferrer"
-                                class="inline-flex items-center gap-2 text-sm font-semibold text-[#233686] hover:text-[#18255e] transition-colors group"
-                            >
-                                <span class="w-7 h-7 rounded-lg bg-[#eef2ff] flex items-center justify-center group-hover:bg-[#233686] group-hover:text-white transition-colors">
-                                    <i class="fa-brands fa-instagram"></i>
-                                </span>
-                                <span>@athalahhsann__</span>
-                                <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60 group-hover:opacity-100"></i>
-                            </a>
-                        </div>
-
-                        <div class="w-12 h-1 bg-[#233686]/20 rounded-full my-5"></div>
-
-                        <!-- Deskripsi Singkat -->
-                        <p class="text-slate-600 text-base leading-relaxed">
-                            "Beliau adalah mantan anggota Humas jurnalistik GPH yang amanah dan kompeten dalam menyusun serta mempublikasi berita berita terkini mulai dari lingkup Ar-Rohmah hingga lingkup nasional yang seru dan menarik."
-                        </p>
-
-                        <!-- Tombol Aksi Langsung -->
-                        <div class="mt-7 pt-5 border-t border-slate-100 flex flex-wrap items-center gap-3">
-                            <a 
-                                href="https://www.instagram.com/athalahhsann__/" 
-                                target="_blank" 
-                                rel="noopener noreferrer"
-                                class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-[#233686] hover:bg-[#18255e] text-white text-sm font-semibold shadow-sm hover:shadow transition-all duration-200"
-                            >
-                                <i class="fa-brands fa-instagram text-base"></i>
-                                Kunjungi Instagram Redaktur
-                            </a>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== BAGIAN 3: KUMPULAN BERITA VETERNA TERKINI ==================== -->
-    <section id="berita" class="py-20 lg:py-28 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            
-            <!-- Header Section -->
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
-                <div>
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#eef2ff] text-[#233686] text-xs font-bold uppercase tracking-wider mb-3">
-                        <i class="fa-solid fa-newspaper"></i>
-                        Arsip &amp; Publikasi Digital
-                    </div>
-                    <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-slate-900">
-                        Kumpulan Berita <span class="text-[#233686]">Veterna Terkini</span>
-                    </h2>
-                    <p class="mt-2.5 text-slate-600 text-base max-w-2xl">
-                        Akses langsung dokumen liputan dan rilis berita resmi angkatan Veterna 28. Anda dapat membaca pratinjau langsung di layar atau membuka dokumen Google Docs secara penuh.
-                    </p>
-                </div>
-
-                <div class="flex items-center gap-2 text-xs font-semibold text-slate-500 bg-slate-100 px-4 py-2.5 rounded-xl">
-                    <i class="fa-solid fa-file-lines text-[#233686]"></i>
-                    <span>6 Dokumen Liputan Tersedia</span>
-                </div>
-            </div>
-
-            <!-- Grid 6 Kartu Berita Google Docs -->
-            <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-                <!-- Kartu berita dirender rapi melalui JavaScript agar interaktif dan mendukung modal preview -->
-            </div>
-
-        </div>
-    </section>
-
-    <!-- ==================== BAGIAN 4: KONTAK PENANGGUNG JAWAB ==================== -->
-    <section id="kontak" class="py-16 lg:py-20 bg-slate-50 border-t border-slate-200/70">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
-            <div class="rounded-3xl bg-gradient-to-r from-[#233686] via-[#2b42a1] to-[#18255e] p-8 sm:p-12 lg:p-14 text-white shadow-soft relative overflow-hidden">
-                
-                <!-- Pattern Dekoratif -->
-                <div class="absolute right-0 top-0 w-72 h-72 bg-white/5 rounded-full -translate-y-1/3 translate-x-1/4 pointer-events-none"></div>
-                <div class="absolute left-1/3 bottom-0 w-48 h-48 bg-blue-300/10 rounded-full translate-y-1/2 pointer-events-none"></div>
-
-                <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
-                    <div class="text-center lg:text-left max-w-2xl">
-                        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 text-blue-100 text-xs font-semibold uppercase tracking-wider mb-3">
-                            <i class="fa-solid fa-headset"></i>
-                            Layanan Informasi &amp; Kirim Liputan
-                        </span>
-                        <h2 class="font-heading font-extrabold text-2xl sm:text-3xl lg:text-4xl text-white">
-                            Kontak Penanggung Jawab Veternews
-                        </h2>
-                        <p class="mt-3 text-blue-100/90 text-sm sm:text-base leading-relaxed">
-                            Punya informasi kegiatan angkatan, saran liputan, atau pertanyaan seputar publikasi berita? Hubungi langsung penanggung jawab kami, <strong class="text-white">Athalah Hasan Al Ghifari</strong> (<span class="underline decoration-blue-300">@athalahhsann__</span>).
-                        </p>
-                    </div>
-
-                    <div class="flex-shrink-0">
-                        <a 
-                            href="https://www.instagram.com/athalahhsann__/" 
-                            target="_blank" 
-                            rel="noopener noreferrer"
-                            class="inline-flex items-center gap-3 px-7 py-4 rounded-2xl bg-white text-[#233686] hover:bg-blue-50 font-heading font-bold text-base shadow-xl hover:-translate-y-1 transition-all duration-300"
-                        >
-                            <i class="fa-brands fa-instagram text-xl text-pink-600"></i>
-                            <span>Hubungi via Instagram</span>
-                            <i class="fa-solid fa-arrow-right text-sm"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== BAGIAN 5: MEDIA SOSIAL & FOOTER ==================== -->
-    <footer class="bg-[#233686] text-white pt-16 pb-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/15">
-                
-                <!-- Kolom Brand Footer -->
-                <div class="md:col-span-5">
-                    <div class="flex items-center gap-3.5">
-                        <div class="w-12 h-12 rounded-xl bg-white/10 p-1.5 flex items-center justify-center border border-white/20">
-                            <img 
-                                src="https://res.cloudinary.com/oce0lebd/image/upload/v1796029544/logo_veterna_1.png" 
-                                alt="Logo Veterna" 
-                                class="w-full h-full object-contain"
-                                onerror="this.onerror=null; this.src='https://placehold.co/100x100/233686/ffffff?text=V28';"
-                            >
-                        </div>
-                        <div>
-                            <h3 class="font-heading font-extrabold text-xl text-white">Veterna News</h3>
-                            <p class="text-xs text-blue-200">veternews • Veterna 28</p>
-                        </div>
-                    </div>
-                    <p class="mt-4 text-sm text-blue-100/80 leading-relaxed max-w-md">
-                        Wadah berita dan liputan terkini angkatan Veterna 28 SMA Ar-Rohmah Putra yang dikelola secara profesional, transparan, dan berintegritas.
-                    </p>
-                </div>
-
-                <!-- Kolom Navigasi Cepat -->
-                <div class="md:col-span-3">
-                    <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-blue-200 mb-4">
-                        Navigasi Cepat
-                    </h4>
-                    <ul class="space-y-2.5 text-sm">
-                        <li><a href="#beranda" class="text-white/80 hover:text-white transition-colors">Beranda</a></li>
-                        <li><a href="#tentang" class="text-white/80 hover:text-white transition-colors">Tentang veternews</a></li>
-                        <li><a href="#penanggung-jawab" class="text-white/80 hover:text-white transition-colors">Penanggung Jawab</a></li>
-                        <li><a href="#berita" class="text-white/80 hover:text-white transition-colors">Kumpulan Berita</a></li>
-                        <li><a href="#kontak" class="text-white/80 hover:text-white transition-colors">Kontak Redaksi</a></li>
-                    </ul>
-                </div>
-
-                <!-- Kolom Media Sosial Resmi -->
-                <div class="md:col-span-4">
-                    <h4 class="font-heading font-bold text-sm uppercase tracking-wider text-blue-200 mb-4">
-                        Media Sosial Resmi
-                    </h4>
-                    <div class="space-y-3">
-                        <!-- Instagram Veterna -->
-                        <a 
-                            href="https://www.instagram.com/veterna28/" 
-                            target="_blank" 
-                            rel="noopener noreferrer"
-                            class="flex items-center gap-3.5 p-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/10 transition-all duration-200 group"
-                        >
-                            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 flex items-center justify-center text-white shadow-sm">
-                                <i class="fa-brands fa-instagram text-lg"></i>
-                            </div>
-                            <div class="flex-1">
-                                <div class="text-xs text-blue-200">Instagram Angkatan</div>
-                                <div class="text-sm font-bold text-white group-hover:underline">@veterna28</div>
-                            </div>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-blue-200"></i>
-                        </a>
-
-                        <!-- TikTok SMA Ar-Rohmah Putra -->
-                        <a 
-                            href="https://www.tiktok.com/@smaarrohmahputra" 
-                            target="_blank" 
-                            rel="noopener noreferrer"
-                            class="flex items-center gap-3.5 p-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/10 transition-all duration-200 group"
-                        >
-                            <div class="w-10 h-10 rounded-xl bg-slate-950 flex items-center justify-center text-white shadow-sm">
-                                <i class="fa-brands fa-tiktok text-lg"></i>
-                            </div>
-                            <div class="flex-1">
-                                <div class="text-xs text-blue-200">TikTok Resmi</div>
-                                <div class="text-sm font-bold text-white group-hover:underline">@smaarrohmahputra</div>
-                            </div>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-blue-200"></i>
-                        </a>
-
-                        <!-- YouTube SMA Artra Malang -->
-                        <a 
-                            href="https://www.youtube.com/@smaartramalang" 
-                            target="_blank" 
-                            rel="noopener noreferrer"
-                            class="flex items-center gap-3.5 p-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/10 transition-all duration-200 group"
-                        >
-                            <div class="w-10 h-10 rounded-xl bg-red-600 flex items-center justify-center text-white shadow-sm">
-                                <i class="fa-brands fa-youtube text-lg"></i>
-                            </div>
-                            <div class="flex-1">
-                                <div class="text-xs text-blue-200">YouTube Channel</div>
-                                <div class="text-sm font-bold text-white group-hover:underline">@smaartramalang</div>
-                            </div>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-blue-200"></i>
-                        </a>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- Copyright Bar -->
-            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-blue-200/80">
-                <p>&copy; 2026 Veterna News (veternews) — Angkatan Veterna 28 SMA Ar-Rohmah Putra. web BY abhipraya damas - Hak Cipta Dilindungi.</p>
-                <p>Dikelola secara profesional &amp; transparan oleh Tim Jurnalistik Veterna.</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- ==================== MODAL PRATINJAU DOKUMEN BERITA ==================== -->
-    <div id="doc-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/75 backdrop-blur-sm p-3 sm:p-6">
-        <div class="bg-white w-full max-w-5xl h-[88vh] rounded-3xl shadow-2xl flex flex-col overflow-hidden border border-slate-200 animate-fade-in">
-            <!-- Modal Header -->
-            <div class="px-5 py-4 bg-[#233686] text-white flex items-center justify-between gap-4">
-                <div class="flex items-center gap-3 min-w-0">
-                    <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center flex-shrink-0">
-                        <i class="fa-solid fa-file-lines"></i>
-                    </div>
-                    <div class="truncate">
-                        <h3 id="modal-doc-title" class="font-heading font-bold text-sm sm:text-base truncate">
-                            Pratinjau Dokumen Berita Veterna
-                        </h3>
-                        <p class="text-xs text-blue-200">Google Docs Reader • Veterna News</p>
-                    </div>
-                </div>
-                
-                <div class="flex items-center gap-2 flex-shrink-0">
-                    <a 
-                        id="modal-external-link" 
-                        href="https://docs.google.com/document/d/1TvtCANHagCABWp9aMVCBrFTwYVQEYHY_AgcgDSBpxTs/edit?usp=sharing" 
-                        target="_blank" 
-                        rel="noopener noreferrer"
-                        class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition flex items-center gap-1.5"
-                    >
-                        <i class="fa-solid fa-up-right-from-square"></i>
-                        <span class="hidden sm:inline">Buka di Tab Baru</span>
-                    </a>
-                    <button id="close-modal-btn" aria-label="Tutup Pratinjau" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-red-500 text-white flex items-center justify-center transition">
-                        <i class="fa-solid fa-xmark text-lg"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Modal Body (Iframe Embed Google Docs) -->
-            <div class="flex-1 bg-slate-100 relative">
-                <iframe 
-                    id="doc-iframe"
-                    src="" 
-                    class="w-full h-full border-0"
-                    title="Pratinjau Dokumen Berita Veterna News"
-                    loading="lazy"
-                ></iframe>
-            </div>
+        <p class="text-xl font-extrabold tracking-widest text-amber-200">V-CLOUD</p>
+        <p id="loading-message" class="mt-2 text-sm text-slate-200">Menyiapkan halaman...</p>
+        <div class="mt-5 h-1.5 w-40 overflow-hidden rounded-full bg-white/10">
+            <div class="h-full w-1/2 animate-pulse rounded-full bg-gradient-to-r from-blue-400 to-amber-300"></div>
         </div>
     </div>
 
-    <!-- ==================== JAVASCRIPT INTERAKTIF ==================== -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
+    <!-- Background Image with Overlay -->
+    <div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+        <img src="https://res.cloudinary.com/oce0lebd/image/upload/v1796179234/anggota_veternitirs-100kb.jpg" 
+             alt="Coban Talun Veterna" 
+             class="w-full h-full object-cover object-center scale-105 filter brightness-75 contrast-105 transition-transform duration-1000 ease-out"
+             onerror="this.src='https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1920&q=80'">
+        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/70 to-slate-900/60"></div>
+        <div class="royal-texture absolute inset-0 pointer-events-none" aria-hidden="true"></div>
+        
+        <!-- Ambient Decorative Glows -->
+        <div class="absolute -top-32 -left-32 w-96 h-96 bg-emerald-600/30 rounded-full blur-3xl animate-pulse-glow"></div>
+        <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-teal-500/20 rounded-full blur-3xl animate-pulse-glow" style="animation-delay: 3s;"></div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-x-full opacity-0 transition-all duration-300 ease-out max-w-sm w-full bg-slate-900/95 backdrop-blur-md rounded-2xl shadow-2xl border border-white/10 p-4 flex items-center space-x-3 pointer-events-none">
+        <div id="toast-icon" class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"></div>
+        <div class="flex-1 min-w-0">
+            <h4 id="toast-title" class="text-sm font-bold text-white truncate">Notifikasi</h4>
+            <p id="toast-message" class="text-xs text-slate-300">Pesan notifikasi...</p>
+        </div>
+    </div>
+
+    <!-- Header Section -->
+    <header class="relative z-10 w-full py-4 px-6 max-w-7xl mx-auto flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 p-1 border border-emerald-500/20 flex items-center justify-center shadow-lg shadow-emerald-950/50">
+                <img src="https://res.cloudinary.com/oce0lebd/image/upload/v1796031300/logo_border_1.png" 
+                     alt="Logo VETERNA" 
+                     class="w-full h-full object-contain drop-shadow"
+                     onerror="this.src='https://placehold.co/100x100/10b981/ffffff?text=V'">
+            </div>
+            <div>
+                <span class="text-base font-extrabold text-white tracking-wider">V-CLOUD</span>
+                <span class="block text-[10px] font-semibold text-emerald-400 uppercase tracking-widest">Virtu Eterna</span>
+            </div>
+        </div>
+        <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2">
+                <audio id="royal-audio" src="https://res.cloudinary.com/oce0lebd/video/upload/v1797127818/Sampai_Kau_Bisa_-_PSS_Sleman_-_DM_Chants.mp3" preload="none" loop></audio>
+                <button type="button" id="royal-music-toggle" onclick="toggleRoyalMusic()" aria-pressed="false" aria-label="Putar musik kerajaan" title="Musik mati saat halaman dibuka. Tekan untuk memutar." class="text-xs font-bold flex items-center gap-2 px-3 py-2 rounded-full transition">
+                    <i id="royal-music-icon" class="fa-solid fa-music" aria-hidden="true"></i>
+                    <span class="hidden sm:inline">Musik</span>
+                </button>
+                <label for="royal-volume" class="flex items-center gap-1.5 text-amber-200" title="Atur volume musik">
+                    <i class="fa-solid fa-volume-high text-xs" aria-hidden="true"></i>
+                    <span class="sr-only">Volume musik</span>
+                    <input id="royal-volume" type="range" min="0" max="100" value="100" aria-label="Volume musik" class="w-14 sm:w-20 accent-amber-300 cursor-pointer">
+                </label>
+            </div>
+            <button type="button" id="theme-toggle" onclick="toggleRoyalTheme()" aria-pressed="true" aria-label="Nonaktifkan Mode Mahkota" title="Mode Mahkota aktif — klik untuk mengganti tema" class="text-xs font-bold flex items-center gap-2 px-3 py-2 rounded-full transition">
+                <i id="theme-toggle-icon" class="fa-solid fa-crown"></i>
+                <span class="hidden sm:inline">Mode Mahkota</span>
+            </button>
+            <a href="https://web.virtueterna28.workers.dev/" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-slate-300 hover:text-emerald-400 transition flex items-center space-x-1 bg-white/5 hover:bg-white/10 px-3 py-1.5 rounded-full border border-white/10">
+                <i class="fa-solid fa-graduation-cap text-emerald-400"></i>
+                <span class="hidden sm:inline">Virtu Eterna</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="relative z-10 flex-1 flex flex-col items-center justify-center p-4 sm:p-6 lg:p-8 my-auto gap-4">
+        <div class="w-full max-w-xl flex flex-wrap justify-center gap-3" role="tablist" aria-label="Menu V-Cloud">
+            <button type="button" id="login-tab" role="tab" aria-selected="true" aria-controls="login-panel" onclick="showTab('login')" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-emerald-500 text-white shadow-lg shadow-emerald-950/40 transition">Masuk V-Cloud</button>
+            <button type="button" id="finance-tab" role="tab" aria-selected="false" aria-controls="finance-panel" onclick="showTab('finance')" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-slate-900/80 text-slate-300 border border-white/10 hover:text-white hover:border-emerald-500/40 transition">V-Financial</button>
+            <button type="button" id="information-tab" role="tab" aria-selected="false" aria-controls="information-panel" onclick="showTab('information')" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-slate-900/80 text-slate-300 border border-white/10 hover:text-white hover:border-emerald-500/40 transition">Information</button>
+            <button type="button" id="voting-tab" role="tab" aria-selected="false" aria-controls="voting-panel" onclick="showTab('voting')" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-slate-900/80 text-slate-300 border border-white/10 hover:text-white hover:border-emerald-500/40 transition">Voting</button>
+        </div>
+
+        <button type="button" onclick="showDailyMotivation()" class="glass-inner rounded-full px-4 py-2 text-xs sm:text-sm font-semibold text-amber-100 hover:text-white transition flex items-center gap-2" aria-label="Tampilkan kutipan semangat hari ini">
+            <i class="fa-solid fa-sun text-amber-300" aria-hidden="true"></i>
+            <span>Kutipan semangat hari ini</span>
+            <i class="fa-solid fa-arrow-right text-[10px]" aria-hidden="true"></i>
+        </button>
+
+        <section id="login-panel" role="tabpanel" aria-labelledby="login-tab" class="w-full flex justify-center">
+        <div class="w-full max-w-xl glass-card rounded-3xl shadow-2xl p-6 sm:p-8 md:p-10 transition-all duration-300 relative overflow-hidden">
             
-            /* 1. MOBILE MENU TOGGLE */
-            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-            const mobileMenu = document.getElementById('mobile-menu');
-            const menuIcon = document.getElementById('menu-icon');
-            const mobileLinks = document.querySelectorAll('.mobile-link');
+            <!-- Header Branding inside Card -->
+            <div class="text-center mb-8">
+                <div class="relative w-24 h-24 mx-auto mb-4 flex items-center justify-center">
+                    <div class="absolute inset-0 bg-emerald-500/20 rounded-full blur-xl"></div>
+                    <img src="https://res.cloudinary.com/oce0lebd/image/upload/v1796031300/logo_border_1.png" 
+                         alt="V-Cloud VETERNA Logo" 
+                         class="w-full h-full object-contain relative z-10 drop-shadow-[0_0_20px_rgba(16,185,129,0.4)] hover:scale-105 transition duration-300"
+                         onerror="this.src='https://placehold.co/200x200/0f172a/ffffff?text=V-Cloud'">
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">V-Cloud</h1>
+                <p class="text-xs sm:text-sm text-emerald-400 font-semibold tracking-wide uppercase mt-1">
+                    Portal Penyimpanan Veterna
+                </p>
+                <p class="text-xs text-slate-400 mt-1 font-medium">SMA Ar-Rohmah Putra Malang</p>
+            </div>
 
-            mobileMenuBtn.addEventListener('click', () => {
-                const isHidden = mobileMenu.classList.contains('hidden');
-                if (isHidden) {
-                    mobileMenu.classList.remove('hidden');
-                    menuIcon.classList.remove('fa-bars');
-                    menuIcon.classList.add('fa-xmark');
-                } else {
-                    mobileMenu.classList.add('hidden');
-                    menuIcon.classList.remove('fa-xmark');
-                    menuIcon.classList.add('fa-bars');
-                }
-            });
-
-            mobileLinks.forEach(link => {
-                link.addEventListener('click', () => {
-                    mobileMenu.classList.add('hidden');
-                    menuIcon.classList.remove('fa-xmark');
-                    menuIcon.classList.add('fa-bars');
-                });
-            });
-
-            /* 2. HERO IMAGE SLIDER (OTOMATIS + MANUAL) */
-            const slides = document.querySelectorAll('.slide-item');
-            const dots = document.querySelectorAll('.slider-dot');
-            const prevBtn = document.getElementById('prev-slide');
-            const nextBtn = document.getElementById('next-slide');
-            let currentSlide = 0;
-            let slideInterval;
-
-            function showSlide(index) {
-                if (index >= slides.length) currentSlide = 0;
-                else if (index < 0) currentSlide = slides.length - 1;
-                else currentSlide = index;
-
-                slides.forEach((slide, i) => {
-                    slide.classList.toggle('active', i === currentSlide);
-                });
-
-                dots.forEach((dot, i) => {
-                    if (i === currentSlide) {
-                        dot.classList.remove('w-2', 'bg-white/40');
-                        dot.classList.add('w-7', 'bg-white');
-                    } else {
-                        dot.classList.remove('w-7', 'bg-white');
-                        dot.classList.add('w-2', 'bg-white/40');
-                    }
-                });
-            }
-
-            function nextSlide() {
-                showSlide(currentSlide + 1);
-            }
-
-            function prevSlide() {
-                showSlide(currentSlide - 1);
-            }
-
-            function startAutoSlide() {
-                slideInterval = setInterval(nextSlide, 5000);
-            }
-
-            function resetAutoSlide() {
-                clearInterval(slideInterval);
-                startAutoSlide();
-            }
-
-            nextBtn.addEventListener('click', () => {
-                nextSlide();
-                resetAutoSlide();
-            });
-
-            prevBtn.addEventListener('click', () => {
-                prevSlide();
-                resetAutoSlide();
-            });
-
-            dots.forEach(dot => {
-                dot.addEventListener('click', () => {
-                    const idx = parseInt(dot.getAttribute('data-index'), 10);
-                    showSlide(idx);
-                    resetAutoSlide();
-                });
-            });
-
-            startAutoSlide();
-
-            /* 3. DATA & RENDER 6 KARTU BERITA GOOGLE DOCS */
-            const docLinks = [
-                {
-                    url: "https://docs.google.com/document/d/1iUb4jhyUeBt3hJ52n04kVcr61J559BLXGuFmI9IzjIA/edit?tab=t.0",
-                    previewUrl: "https://docs.google.com/document/d/1iUb4jhyUeBt3hJ52n04kVcr61J559BLXGuFmI9IzjIA/preview"
-                },
-                {
-                    url: "https://docs.google.com/document/d/1qjJraGTtyynIMBqjzvbSQUOLrUQ0MQClfatncGkD6EI/edit?usp=drive_link",
-                    previewUrl: "https://docs.google.com/document/d/1qjJraGTtyynIMBqjzvbSQUOLrUQ0MQClfatncGkD6EI/preview"
-                },
-                {
-                    url: "https://docs.google.com/document/d/18Ma_UI-NjfiX6HczL7ZcLqdL-JiI4AOT49SRCep1qmI/edit?usp=drive_link",
-                    previewUrl: "https://docs.google.com/document/d/18Ma_UI-NjfiX6HczL7ZcLqdL-JiI4AOT49SRCep1qmI/preview"
-                },
-                {
-                    url: "https://docs.google.com/document/d/1c2xVLF0Sq3fwjxpwtgg-z8a3HKk50ACz_P6HItCEzHI/edit?usp=drive_link",
-                    previewUrl: "https://docs.google.com/document/d/1c2xVLF0Sq3fwjxpwtgg-z8a3HKk50ACz_P6HItCEzHI/preview"
-                },
-                {
-                    url: "https://docs.google.com/document/d/1zj43NqXp2P29JMhg4eCmWBRdPrm4F6uTcYpbZTNDjKE/edit?usp=drive_link",
-                    previewUrl: "https://docs.google.com/document/d/1zj43NqXp2P29JMhg4eCmWBRdPrm4F6uTcYpbZTNDjKE/preview"
-                },
-                {
-                    url: "https://docs.google.com/document/d/1kqWy_s_T6Jp0mT8IgR0IS9y64tlZNLjj0TctzaqRGJ0/edit?usp=drive_link",
-                    previewUrl: "https://docs.google.com/document/d/1kqWy_s_T6Jp0mT8IgR0IS9y64tlZNLjj0TctzaqRGJ0/preview"
-                }
-            ];
-
-            const newsItems = [
-                {
-                    id: 1,
-                    category: "Liputan Utama",
-                    date: "Edisi Terkini #01",
-                    title: "comming soon",
-                    summary: "belum di isi",
-                    url: docLinks[0].url,
-                    previewUrl: docLinks[0].previewUrl
-                },
-                {
-                    id: 2,
-                    category: "Kabar Ar-Rohmah",
-                    date: "Edisi Terkini #02",
-                    title: "Coming soon",
-                    summary: "belum di isi.",
-                    url: docLinks[1].url,
-                    previewUrl: docLinks[1].previewUrl
-                },
-                {
-                    id: 3,
-                    category: "Wawasan Nasional",
-                    date: "Edisi Terkini #03",
-                    title: "-",
-                    summary: "-",
-                    url: docLinks[2].url,
-                    previewUrl: docLinks[2].previewUrl
-                },
-                {
-                    id: 4,
-                    category: "Dokumentasi & Agenda",
-                    date: "Edisi Terkini #04",
-                    title: "-",
-                    summary: "-",
-                    url: docLinks[3].url,
-                    previewUrl: docLinks[3].previewUrl
-                },
-                {
-                    id: 5,
-                    category: "Prestasi & Inspirasi",
-                    date: "Edisi Terkini #05",
-                    title: "-",
-                    summary: "-",
-                    url: docLinks[4].url,
-                    previewUrl: docLinks[4].previewUrl
-                },
-                {
-                    id: 6,
-                    category: "Buletin Redaksi",
-                    date: "Edisi Terkini #06",
-                    title: "-",
-                    summary: "-",
-                    url: docLinks[5].url,
-                    previewUrl: docLinks[5].previewUrl
-                }
-            ];
-
-            const newsGrid = document.getElementById('news-grid');
-
-            newsItems.forEach((item) => {
-                const card = document.createElement('article');
-                card.className = "bg-white rounded-3xl border border-slate-200/80 shadow-card hover:shadow-soft hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between overflow-hidden group reveal";
-                
-                card.innerHTML = `
-                    <div>
-                        <!-- Mini Embed Visual Header -->
-                        <div class="relative h-44 bg-gradient-to-br from-[#233686] via-[#2b42a1] to-[#17245c] p-5 flex flex-col justify-between overflow-hidden">
-                            <div class="absolute right-0 bottom-0 opacity-10 text-white text-8xl translate-x-4 translate-y-4 pointer-events-none">
-                                <i class="fa-solid fa-file-word"></i>
-                            </div>
-                            
-                            <div class="flex items-center justify-between gap-2 relative z-10">
-                                <span class="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-white text-xs font-semibold border border-white/20">
-                                    ${item.category}
-                                </span>
-                                <span class="text-xs font-medium text-blue-200">
-                                    ${item.date}
-                                </span>
-                            </div>
-
-                            <div class="relative z-10 flex items-center gap-2.5 text-white/90 text-xs font-medium">
-                                <div class="w-8 h-8 rounded-lg bg-white text-[#233686] flex items-center justify-center shadow-sm">
-                                    <i class="fa-solid fa-file-lines text-sm"></i>
-                                </div>
-                                <span>Dokumen Liputan Google Docs</span>
-                            </div>
+            <!-- Login Form -->
+            <form id="login-form" onsubmit="handleLogin(event)" class="space-y-5">
+                <!-- Username Input -->
+                <div>
+                    <label for="username" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Username Santri</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none text-slate-400">
+                            <i class="fa-regular fa-user text-sm"></i>
                         </div>
-
-                        <!-- Card Content -->
-                        <div class="p-6">
-                            <h3 class="font-heading font-bold text-lg text-slate-900 group-hover:text-[#233686] transition-colors leading-snug">
-                                ${item.title}
-                            </h3>
-                            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
-                                ${item.summary}
-                            </p>
-                        </div>
+                        <input type="text" id="username" required autocomplete="username"
+                            class="w-full pl-11 pr-4 py-3.5 bg-slate-900/90 border border-slate-700/80 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition duration-200"
+                            placeholder="Masukkan username santri">
                     </div>
+                </div>
 
-                    <!-- Card Actions -->
-                    <div class="px-6 pb-6 pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-                        <button 
-                            type="button"
-                            data-title="${item.title}"
-                            data-preview="${item.previewUrl}"
-                            data-url="${item.url}"
-                            class="open-preview-btn flex-1 px-4 py-2.5 rounded-xl bg-[#eef2ff] hover:bg-[#233686] text-[#233686] hover:text-white font-semibold text-xs sm:text-sm transition-colors duration-200 flex items-center justify-center gap-2"
-                        >
-                            <i class="fa-regular fa-eye"></i>
-                            Pratinjau Web
+                <!-- Password Input with Toggle View -->
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <label for="password" class="block text-xs font-bold uppercase tracking-wider text-slate-300">Password</label>
+                    </div>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none text-slate-400">
+                            <i class="fa-solid fa-lock text-sm"></i>
+                        </div>
+                        <input type="password" id="password" required autocomplete="current-password"
+                            class="w-full pl-11 pr-11 py-3.5 bg-slate-900/90 border border-slate-700/80 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition duration-200"
+                            placeholder="Masukkan password">
+                        <button type="button" onclick="togglePasswordVisibility()" 
+                                class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-slate-200 transition focus:outline-none"
+                                title="Lihat Password">
+                            <i id="password-toggle-icon" class="fa-regular fa-eye"></i>
                         </button>
-                        <a 
-                            href="${item.url}" 
-                            target="_blank" 
-                            rel="noopener noreferrer"
-                            class="flex-1 px-4 py-2.5 rounded-xl bg-[#233686] hover:bg-[#18255e] text-white font-semibold text-xs sm:text-sm transition-colors duration-200 flex items-center justify-center gap-2 shadow-sm"
-                        >
-                            <span>Baca Dokumen</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-                        </a>
                     </div>
-                `;
-                newsGrid.appendChild(card);
-            });
+                </div>
 
-            /* 4. MODAL PRATINJAU GOOGLE DOCS */
-            const docModal = document.getElementById('doc-modal');
-            const docIframe = document.getElementById('doc-iframe');
-            const modalDocTitle = document.getElementById('modal-doc-title');
-            const modalExternalLink = document.getElementById('modal-external-link');
-            const closeModalBtn = document.getElementById('close-modal-btn');
+                <!-- Error Message Banner -->
+                <div id="login-error" class="hidden p-3.5 bg-red-950/80 border border-red-800/80 rounded-xl text-xs text-red-200 flex items-start space-x-2.5 animate-bounce-once">
+                    <i class="fa-solid fa-circle-exclamation text-red-400 text-sm shrink-0 mt-0.5"></i>
+                    <span id="login-error-msg">Username atau password yang Anda masukkan tidak sesuai!</span>
+                </div>
 
-            document.addEventListener('click', (e) => {
-                const btn = e.target.closest('.open-preview-btn');
-                if (btn) {
-                    const title = btn.getAttribute('data-title');
-                    const previewUrl = btn.getAttribute('data-preview');
-                    const externalUrl = btn.getAttribute('data-url');
+                <!-- Agreement to terms -->
+                <div class="flex items-start gap-3 text-xs text-slate-300">
+                    <input type="checkbox" id="terms-agreement" required
+                        class="mt-0.5 h-4 w-4 shrink-0 rounded border-slate-600 bg-slate-900 accent-amber-300 focus:ring-2 focus:ring-amber-300">
+                    <label for="terms-agreement" class="leading-relaxed">
+                        Saya telah membaca dan menyetujui
+                        <a href="https://s-k.virtueterna28.workers.dev/" target="_blank" rel="noopener noreferrer" class="font-semibold text-emerald-300 underline hover:text-emerald-200">syarat dan ketentuan Website Veterna</a>.
+                    </label>
+                </div>
 
-                    modalDocTitle.textContent = title;
-                    docIframe.src = previewUrl;
-                    modalExternalLink.href = externalUrl;
+                <!-- Submit Button -->
+                <button type="submit" id="login-btn"
+                    class="w-full py-3.5 px-6 bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-500 hover:from-emerald-500 hover:to-teal-400 active:scale-[0.99] text-white font-bold text-sm rounded-xl shadow-lg shadow-emerald-950/60 transition duration-300 flex items-center justify-center space-x-2 cursor-pointer group">
+                    <span id="btn-text">Masuk ke V-Cloud</span>
+                    <i id="btn-icon" class="fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                </button>
+            </form>
 
-                    docModal.classList.remove('hidden');
-                    docModal.classList.add('flex');
-                    document.body.style.overflow = 'hidden';
+            <!-- Card Footer Note -->
+            <div class="mt-8 pt-5 border-t border-white/10 text-center">
+                <p class="text-xs text-slate-400 flex items-center justify-center space-x-1.5">
+                    <i class="fa-brands fa-google-drive text-emerald-400"></i>
+                    <span>Tersambung langsung dengan cloud VETERNA 28</span>
+                </p>
+            </div>
+        </div>
+        </section>
+
+        <section id="finance-panel" role="tabpanel" aria-labelledby="finance-tab" class="hidden w-full max-w-4xl glass-card rounded-3xl shadow-2xl p-6 sm:p-8 relative overflow-hidden">
+            <div class="text-center mb-6">
+                <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-emerald-500/15 border border-emerald-500/20 flex items-center justify-center text-emerald-400 text-2xl">
+                    <i class="fa-solid fa-chart-pie"></i>
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-white">Veterna Financial</h1>
+                <p class="text-sm text-emerald-300 font-semibold mt-2">Bayar kas, tepat waktu</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-2">
+                <div class="glass-inner rounded-xl p-4"><p class="text-xs text-slate-400">Periode</p><p id="finance-period" class="mt-1 font-bold text-white">Memuat...</p></div>
+                <div class="glass-inner rounded-xl p-4"><p class="text-xs text-slate-400">Pemasukan</p><p id="finance-income" class="mt-1 font-bold text-emerald-300">Memuat...</p></div>
+                <div class="glass-inner rounded-xl p-4"><p class="text-xs text-slate-400">Pengeluaran</p><p id="finance-expense" class="mt-1 font-bold text-rose-300">Memuat...</p></div>
+                <div class="glass-inner rounded-xl p-4"><p class="text-xs text-slate-400">Total saldo</p><p id="finance-balance" class="mt-1 font-bold text-white">Memuat...</p></div>
+            </div>
+            <p id="finance-sync-status" class="mb-6 text-center text-xs text-slate-400" role="status" aria-live="polite">Menghubungkan ke spreadsheet...</p>
+
+            <div class="mb-6">
+                <h2 class="text-sm font-bold text-white mb-3"><i class="fa-solid fa-table-list text-emerald-400 mr-2"></i>Data kas angkatan veterna</h2>
+                <div class="relative h-80 sm:h-96 rounded-2xl overflow-hidden border border-white/10 bg-white">
+                    <iframe title="Spreadsheet laporan keuangan (hanya lihat)" src="https://docs.google.com/spreadsheets/d/1enPtzSi-HqWIwr1uFjuoI-F10WkXXsP5/edit?usp=drivesdk" class="block w-full h-[calc(20rem+3rem)] -translate-y-12 sm:h-[calc(24rem+3rem)]" scrolling="yes" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin"></iframe>
+                </div>
+                <p class="text-xs text-slate-400 mt-2">Spreadsheet ditampilkan dalam mode publik hanya lihat.</p>
+                <a href="https://docs.google.com/spreadsheets/d/1enPtzSi-HqWIwr1uFjuoI-F10WkXXsP5/edit?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 mt-4 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-sm font-bold text-white transition">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Buka spreadsheet
+                </a>
+            </div>
+
+            <div class="glass-inner rounded-2xl p-5 text-center">
+                <h2 class="text-base font-bold text-white">Pembayaran kas melalui QRIS</h2>
+                <p class="text-xs text-slate-300 mt-1 mb-4">Masukkan password untuk menampilkan QRIS pembayaran kas.</p>
+                <form id="qris-access-form" onsubmit="handleQRISAccess(event)" class="max-w-sm mx-auto space-y-3">
+                    <label for="qris-password" class="sr-only">Password QRIS</label>
+                    <div class="relative">
+                        <input type="password" id="qris-password" required autocomplete="off" placeholder="Masukkan password" class="w-full px-4 pr-12 py-3 bg-slate-900/90 border border-slate-700/80 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <button type="button" onclick="toggleQRISPasswordVisibility()" class="absolute inset-y-0 right-0 px-4 flex items-center text-slate-400 hover:text-slate-200 transition" aria-label="Lihat password QRIS" title="Lihat password QRIS">
+                            <i id="qris-password-toggle-icon" class="fa-regular fa-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <p id="qris-error" class="hidden text-sm text-red-300" role="alert">Password tidak sesuai. Silakan coba lagi.</p>
+                    <button type="submit" class="w-full px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-sm font-bold text-white transition"><i class="fa-solid fa-lock-open mr-2"></i>Tampilkan QRIS</button>
+                </form>
+                <div id="qris-content" class="hidden mt-5" aria-live="polite">
+                    <p class="text-xs text-slate-300 mb-4">Pindai kode QR di bawah untuk membayar kas.</p>
+                    <img src="https://raw.githubusercontent.com/virtueterna28/v-cloud/refs/heads/main/33983.png" alt="Kode QRIS pembayaran kas" class="w-56 max-w-full mx-auto rounded-xl bg-white p-2" loading="lazy">
+                    <div class="flex flex-wrap justify-center gap-3 mt-4">
+                        <button type="button" onclick="downloadQRIS()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-sm font-bold text-white transition"><i class="fa-solid fa-download mr-2"></i>Unduh QRIS</button>
+                        <button type="button" onclick="shareQRIS()" class="px-4 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 border border-white/10 text-sm font-bold text-white transition"><i class="fa-solid fa-share-nodes mr-2"></i>Bagikan QRIS</button>
+                    </div>
+                    <p class="mt-4 text-xs text-amber-200/90 leading-relaxed">
+                        Setelah melakukan pembayaran kas QRIS, harap konfirmasi pembayaran dengan mengirimkan bukti transaksi ke bendahara angkatan.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-5 p-4 rounded-xl border border-emerald-500/20 bg-emerald-950/30 text-center">
+                <p class="text-xs text-slate-300">Hubungi bendahara angkatan</p>
+                <a href="https://wa.me/6282259493272" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-2 font-bold text-emerald-300 hover:text-emerald-200"><i class="fa-brands fa-whatsapp text-lg"></i>+62 822-5949-3272</a>
+            </div>
+
+            <blockquote class="mt-5 glass-inner rounded-xl p-4 text-xs text-slate-300 leading-relaxed">
+                <p class="font-semibold text-emerald-300 mb-1">Referensi hadis</p>
+                <p>“Penundaan pembayaran utang oleh orang yang mampu adalah suatu kezaliman.”</p>
+                <cite class="block mt-2 not-italic text-slate-400">HR. Bukhari no. 2400 dan Muslim no. 1564</cite>
+            </blockquote>
+        </section>
+
+        <section id="information-panel" role="tabpanel" aria-labelledby="information-tab" class="hidden w-full max-w-4xl glass-card rounded-3xl shadow-2xl p-6 sm:p-8 relative overflow-hidden">
+            <div class="text-center mb-6">
+                <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-emerald-500/15 border border-emerald-500/20 flex items-center justify-center text-emerald-400 text-2xl">
+                    <i class="fa-solid fa-calendar-days"></i>
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-white">Informasi Kegiatan Veterna</h1>
+                <p class="text-sm text-emerald-300 font-semibold mt-2">Agenda kegiatan angkatan</p>
+            </div>
+
+            <p id="event-sync-status" class="mb-4 text-center text-xs text-slate-400" role="status" aria-live="polite">Memuat agenda dari spreadsheet...</p>
+            <div id="event-list" class="space-y-4"></div>
+            <blockquote class="mt-5 glass-inner rounded-xl p-4 text-xs text-slate-300 leading-relaxed">
+                <p class="font-semibold text-emerald-300 mb-1">Referensi hadis</p>
+                <p>“Perumpamaan orang-orang mukmin dalam hal saling mencintai, menyayangi, dan mengasihi adalah seperti satu tubuh.”</p>
+                <cite class="block mt-2 not-italic text-slate-400">HR. Bukhari no. 6011 dan Muslim no. 2586</cite>
+            </blockquote>
+
+            <div class="mt-5 p-4 rounded-xl border border-emerald-500/20 bg-emerald-950/30 text-sm text-slate-300 leading-relaxed">
+                <p><strong class="text-emerald-300">Catatan:</strong> Untuk menambahkan acara, silakan konfirmasi kepada penggerak, lalu sampaikan informasinya kepada Developer Web Veterna.</p>
+                <p class="mt-2">Informasi koordinasi selengkapnya dapat dilihat langsung di grup angkatan.</p>
+            </div>
+        </section>
+
+        <section id="voting-panel" role="tabpanel" aria-labelledby="voting-tab" class="hidden w-full max-w-xl glass-card rounded-3xl shadow-2xl p-6 sm:p-8 relative overflow-hidden">
+            <div class="text-center mb-6">
+                <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-emerald-500/15 border border-emerald-500/20 flex items-center justify-center text-emerald-400 text-2xl">
+                    <i class="fa-solid fa-check-to-slot"></i>
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-white">Voting Veterna</h1>
+                <p class="text-sm text-slate-300 mt-2">Masukkan token untuk membuka tautan voting.</p>
+            </div>
+            <form id="voting-form" onsubmit="handleVotingAccess(event)" class="space-y-4">
+                <div>
+                    <label for="voting-token" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">Token akses</label>
+                    <div class="relative">
+                        <input type="password" id="voting-token" required autocomplete="off" class="w-full px-4 py-3.5 pr-12 bg-slate-900/90 border border-slate-700/80 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition" placeholder="Masukkan token">
+                        <button type="button" onclick="toggleVotingTokenVisibility()" class="absolute inset-y-0 right-0 px-4 flex items-center text-slate-400 hover:text-slate-200 transition" aria-label="Lihat token" title="Lihat token">
+                            <i id="voting-token-toggle-icon" class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <p id="voting-error" class="hidden text-sm text-red-300" role="alert">Token tidak sesuai. Silakan coba lagi.</p>
+                <button type="submit" class="w-full py-3.5 px-6 bg-gradient-to-r from-emerald-600 via-emerald-500 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-bold text-sm rounded-xl shadow-lg shadow-emerald-950/60 transition">Verifikasi token</button>
+            </form>
+            <div id="voting-link" class="hidden mt-5" aria-live="polite">
+                <p class="text-sm text-emerald-300 font-semibold mb-3 text-center">Token benar. Silakan isi formulir voting berikut.</p>
+                <iframe
+                    title="Formulir voting Veterna"
+                    src="https://forms.gle/s9scJgbZgXNcfBQ87"
+                    class="block w-full h-[75vh] min-h-[600px] rounded-xl border border-white/10 bg-white"
+                    loading="lazy">
+                </iframe>
+                <p class="text-xs text-slate-400 mt-3 text-center">Jika formulir tidak tampil, <a href="https://forms.gle/s9scJgbZgXNcfBQ87" target="_blank" rel="noopener noreferrer" class="text-emerald-300 underline hover:text-emerald-200">buka formulir voting di tab baru</a>.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 w-full py-4 text-center text-xs text-slate-400 bg-slate-950/80 backdrop-blur-md border-t border-white/5">
+        <p class="mb-2 text-sm font-semibold text-amber-200" aria-live="off">
+            <i class="fa-regular fa-clock mr-1" aria-hidden="true"></i>
+            <time id="realtime-clock">Memuat waktu...</time>
+        </p>
+        <p>&copy; 2026 <span class="text-emerald-400 font-semibold">VETERNA 28</span> • SMA Ar-Rohmah Putra Malang. web by Abhipraya Damas.</p>
+    </footer>
+
+    <script>
+        const QRIS_URL = 'https://raw.githubusercontent.com/virtueterna28/v-cloud/refs/heads/main/33983.png';
+        const FINANCE_SHEET_ID = '1enPtzSi-HqWIwr1uFjuoI-F10WkXXsP5';
+        const EVENT_SHEET_ID = '1BrU7UUIxEi5lJgCA-MmWsOql29bB5aB1cD43AjvBkB4';
+
+        function loadEventAgenda() {
+            const callbackName = 'receiveEventAgendaData';
+            const script = document.createElement('script');
+            const status = document.getElementById('event-sync-status');
+            const eventList = document.getElementById('event-list');
+            let timeout;
+
+            window[callbackName] = response => {
+                clearTimeout(timeout);
+                script.remove();
+
+                if (!response || response.status !== 'ok' || !response.table) {
+                    status.textContent = 'Agenda tidak dapat dibaca. Pastikan spreadsheet dapat dilihat oleh pengunjung.';
+                    return;
                 }
-            });
 
-            function closeDocModal() {
-                docModal.classList.add('hidden');
-                docModal.classList.remove('flex');
-                docIframe.src = "";
-                document.body.style.overflow = '';
+                const columns = response.table.cols || [];
+                const rows = response.table.rows || [];
+                const fields = [
+                    { key: 'name', label: 'Nama kegiatan/acara', match: /nama|kegiatan|acara|event|judul/i },
+                    { key: 'date', label: 'Hari/tanggal', match: /hari|tanggal|date/i },
+                    { key: 'description', label: 'Deskripsi', match: /deskripsi|keterangan|description/i },
+                    { key: 'place', label: 'Tempat', match: /tempat|lokasi|place/i },
+                    { key: 'time', label: 'Waktu', match: /waktu|jam|time/i }
+                ];
+                const indexes = Object.fromEntries(fields.map((field, index) => {
+                    const found = columns.findIndex(column => field.match.test(column.label || column.id || ''));
+                    return [field.key, found >= 0 ? found : index];
+                }));
+
+                const events = rows.map(row => fields.reduce((event, field) => {
+                    const cell = row.c && row.c[indexes[field.key]];
+                    event[field.key] = cell ? String(cell.f ?? cell.v ?? '').trim() : '';
+                    return event;
+                }, {})).filter(event => Object.values(event).some(Boolean));
+
+                eventList.replaceChildren();
+                if (!events.length) {
+                    status.textContent = 'Belum ada data acara pada spreadsheet.';
+                    return;
+                }
+
+                events.forEach((event, index) => {
+                    const article = document.createElement('article');
+                    article.className = 'glass-inner rounded-2xl p-5';
+                    const heading = document.createElement('h2');
+                    heading.className = 'text-base font-bold text-emerald-300 mb-3';
+                    heading.textContent = event.name || `Kegiatan ${index + 1}`;
+                    const details = document.createElement('dl');
+                    details.className = 'grid gap-3 text-sm sm:grid-cols-2';
+
+                    fields.filter(field => field.key !== 'name' && event[field.key]).forEach(field => {
+                        const item = document.createElement('div');
+                        if (field.key === 'description') item.className = 'sm:col-span-2';
+                        const term = document.createElement('dt');
+                        term.className = 'text-xs font-semibold uppercase tracking-wide text-slate-400';
+                        term.textContent = field.label;
+                        const value = document.createElement('dd');
+                        value.className = field.key === 'description' ? 'mt-1 text-slate-200' : 'mt-1 text-white';
+                        value.textContent = event[field.key];
+                        item.append(term, value);
+                        details.appendChild(item);
+                    });
+
+                    article.append(heading, details);
+                    eventList.appendChild(article);
+                });
+                status.textContent = `Agenda dimuat dari spreadsheet (${events.length} kegiatan).`;
+            };
+
+            timeout = setTimeout(() => {
+                script.remove();
+                status.textContent = 'Spreadsheet agenda belum dapat diakses. Periksa izin berbagi spreadsheet.';
+                delete window[callbackName];
+            }, 10000);
+            script.onerror = () => {
+                clearTimeout(timeout);
+                status.textContent = 'Gagal menghubungkan ke spreadsheet agenda.';
+                delete window[callbackName];
+            };
+            script.src = `https://docs.google.com/spreadsheets/d/${EVENT_SHEET_ID}/gviz/tq?range=A1:Z100&headers=1&tqx=out:json;responseHandler:${callbackName}`;
+            document.head.appendChild(script);
+        }
+
+        loadEventAgenda();
+
+        function loadFinanceSummary() {
+            const callbackName = 'receiveFinanceSheetData';
+            const script = document.createElement('script');
+            const status = document.getElementById('finance-sync-status');
+            let timeout;
+
+            window[callbackName] = response => {
+                clearTimeout(timeout);
+                script.remove();
+
+                if (!response || response.status !== 'ok' || !response.table) {
+                    status.textContent = 'Data tidak dapat dibaca. Periksa izin akses spreadsheet.';
+                    return;
+                }
+
+                const rows = response.table.rows || [];
+                const summaryFields = [
+                    { row: 0, outputId: 'finance-period', currency: false },
+                    { row: 1, outputId: 'finance-income', currency: true },
+                    { row: 2, outputId: 'finance-expense', currency: true },
+                    { row: 3, outputId: 'finance-balance', currency: true }
+                ];
+                let loadedCount = 0;
+
+                summaryFields.forEach(({ row, outputId, currency }) => {
+                    const cell = rows[row] && rows[row].c && rows[row].c[1];
+                    const result = cell ? (cell.f ?? cell.v) : undefined;
+                    if (result === undefined || result === null || result === '') return;
+
+                    const output = document.getElementById(outputId);
+                    const value = String(result).trim();
+                    output.textContent = currency && !/^rp\b/i.test(value) ? `Rp ${value}` : value;
+                    loadedCount++;
+                });
+                status.textContent = loadedCount === summaryFields.length
+                    ? 'Ringkasan dimuat dari spreadsheet.'
+                    : 'Sebagian data ringkasan belum tersedia. Periksa isi sel B22:B25 dan izin akses spreadsheet.';
+            };
+
+            timeout = setTimeout(() => {
+                script.remove();
+                status.textContent = 'Spreadsheet belum dapat diakses. Pastikan akses berbagi diatur agar pengunjung dapat melihatnya.';
+                delete window[callbackName];
+            }, 10000);
+            script.onerror = () => {
+                clearTimeout(timeout);
+                status.textContent = 'Gagal menghubungkan ke spreadsheet. Periksa izin akses dan koneksi.';
+                delete window[callbackName];
+            };
+            script.src = `https://docs.google.com/spreadsheets/d/${FINANCE_SHEET_ID}/gviz/tq?range=A22:B25&headers=0&tqx=out:json;responseHandler:${callbackName}`;
+            document.head.appendChild(script);
+        }
+
+        loadFinanceSummary();
+
+        function updateRealtimeClock() {
+            const clock = document.getElementById('realtime-clock');
+            const now = new Date();
+            clock.dateTime = now.toISOString();
+            clock.textContent = new Intl.DateTimeFormat('id-ID', {
+                dateStyle: 'full',
+                timeStyle: 'medium'
+            }).format(now);
+        }
+
+        updateRealtimeClock();
+        setInterval(updateRealtimeClock, 1000);
+
+        const DAILY_MOTIVATIONS = [
+            'Bersama kita kuat, satu angkatan melangkah hebat.',
+            'Berbeda peran, satu tujuan: menjaga solidaritas angkatan.',
+            'Saling menguatkan hari ini, sukses bersama esok hari.',
+            'Tak ada yang tertinggal saat kita berjalan bersama.',
+            'Solid dalam perjuangan, bangga dengan kebersamaan.',
+            'Satu angkatan, satu semangat, terus berprestasi.',
+            'Jaga persaudaraan, tebarkan kebaikan, raih cita-cita bersama.'
+        ];
+
+        function showDailyMotivation() {
+            const randomIndex = Math.floor(Math.random() * DAILY_MOTIVATIONS.length);
+            const quote = DAILY_MOTIVATIONS[randomIndex];
+            showToast('Semangat hari ini', quote, 'info');
+        }
+
+        const royalAudio = document.getElementById('royal-audio');
+        const royalVolumeControl = document.getElementById('royal-volume');
+
+        try {
+            const savedVolume = localStorage.getItem('royalMusicVolume');
+            if (savedVolume !== null) royalVolumeControl.value = String(Math.max(0, Math.min(100, Number(savedVolume))));
+        } catch (error) {
+            // Keep the default volume if browser storage is unavailable.
+        }
+        royalAudio.volume = Number(royalVolumeControl.value) / 100;
+
+        royalVolumeControl.addEventListener('input', () => {
+            royalAudio.volume = Number(royalVolumeControl.value) / 100;
+            try {
+                localStorage.setItem('royalMusicVolume', royalVolumeControl.value);
+            } catch (error) {
+                // Volume control still works for the current page session.
+            }
+        });
+
+        async function toggleRoyalMusic() {
+            const button = document.getElementById('royal-music-toggle');
+            const icon = document.getElementById('royal-music-icon');
+            const isPlaying = button.getAttribute('aria-pressed') === 'true';
+
+            if (isPlaying) {
+                royalAudio.pause();
+                button.setAttribute('aria-pressed', 'false');
+                button.setAttribute('aria-label', 'Putar musik kerajaan');
+                button.title = 'Putar musik kerajaan';
+                icon.className = 'fa-solid fa-music';
+                return;
             }
 
-            closeModalBtn.addEventListener('click', closeDocModal);
-            docModal.addEventListener('click', (e) => {
-                if (e.target === docModal) closeDocModal();
-            });
-            document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && !docModal.classList.contains('hidden')) {
-                    closeDocModal();
-                }
-            });
+            try {
+                await royalAudio.play();
+                button.setAttribute('aria-pressed', 'true');
+                button.setAttribute('aria-label', 'Jeda musik kerajaan');
+                button.title = 'Jeda musik kerajaan';
+                icon.className = 'fa-solid fa-music';
+            } catch (error) {
+                showToast('Musik tidak tersedia', 'Audio tidak dapat diputar. Silakan coba lagi.', 'error');
+            }
+        }
 
-            /* 5. SCROLL REVEAL ANIMATION */
-            const revealElements = document.querySelectorAll('.reveal');
-            const revealObserver = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('active');
-                        revealObserver.unobserve(entry.target);
+        let royalTextureFrame = null;
+        const royalTexture = document.querySelector('.royal-texture');
+        const royalReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+        function animateRoyalTexture(timestamp) {
+            if (!document.body.classList.contains('royal-theme') || royalReducedMotion.matches) {
+                royalTextureFrame = null;
+                return;
+            }
+
+            const cycle = (timestamp % 36000) / 36000;
+            const offset = cycle * 48;
+            const shimmer = 0.38 + Math.sin(timestamp / 4000) * 0.1;
+            royalTexture.style.backgroundPosition = `0 0, ${offset}px ${offset}px, ${-offset}px ${offset}px`;
+            royalTexture.style.opacity = String(shimmer);
+            royalTextureFrame = requestAnimationFrame(animateRoyalTexture);
+        }
+
+        function syncRoyalTextureAnimation() {
+            if (royalTextureFrame !== null) cancelAnimationFrame(royalTextureFrame);
+            royalTextureFrame = null;
+            royalTexture.style.removeProperty('background-position');
+            royalTexture.style.removeProperty('opacity');
+
+            if (!document.body.classList.contains('royal-theme')) return;
+            if (royalReducedMotion.matches) {
+                royalTexture.style.opacity = '0.42';
+                return;
+            }
+            royalTextureFrame = requestAnimationFrame(animateRoyalTexture);
+        }
+
+        royalReducedMotion.addEventListener('change', syncRoyalTextureAnimation);
+        syncRoyalTextureAnimation();
+
+        function toggleRoyalTheme() {
+            const enabled = document.body.classList.toggle('royal-theme');
+            const button = document.getElementById('theme-toggle');
+            button.setAttribute('aria-pressed', String(enabled));
+            button.setAttribute('aria-label', enabled ? 'Nonaktifkan Mode Mahkota' : 'Aktifkan Mode Mahkota');
+            button.title = enabled ? 'Mode Mahkota aktif — klik untuk mengganti tema' : 'Mode Mahkota nonaktif — klik untuk mengaktifkan';
+            syncRoyalTextureAnimation();
+        }
+
+        const loadingScreen = document.getElementById('loading-screen');
+        const loadingMessage = document.getElementById('loading-message');
+        const loadingStartedAt = performance.now();
+        let loadingHideTimer;
+
+        function hideLoadingScreen() {
+            loadingScreen.classList.add('is-hidden');
+        }
+
+        function showLoadingScreen(message, duration = 450) {
+            clearTimeout(loadingHideTimer);
+            loadingMessage.textContent = message;
+            loadingScreen.classList.remove('is-hidden');
+            loadingHideTimer = setTimeout(hideLoadingScreen, duration);
+        }
+
+        window.addEventListener('load', () => {
+            clearTimeout(loadingHideTimer);
+            const minimumDisplay = 700;
+            const remaining = Math.max(0, minimumDisplay - (performance.now() - loadingStartedAt));
+            loadingHideTimer = setTimeout(hideLoadingScreen, remaining);
+        }, { once: true });
+        loadingHideTimer = setTimeout(hideLoadingScreen, 4000);
+
+        function showTab(tab) {
+            showLoadingScreen('Membuka menu...', 450);
+            const tabs = ['login', 'finance', 'information', 'voting'];
+            tabs.forEach(name => {
+                const selected = name === tab;
+                document.getElementById(`${name}-panel`).classList.toggle('hidden', !selected);
+                const button = document.getElementById(`${name}-tab`);
+                button.setAttribute('aria-selected', String(selected));
+                button.classList.toggle('bg-emerald-500', selected);
+                button.classList.toggle('text-white', selected);
+                button.classList.toggle('bg-slate-900/80', !selected);
+                button.classList.toggle('text-slate-300', !selected);
+            });
+        }
+
+        function toggleVotingTokenVisibility() {
+            const tokenInput = document.getElementById('voting-token');
+            const toggleIcon = document.getElementById('voting-token-toggle-icon');
+            const isHidden = tokenInput.type === 'password';
+
+            tokenInput.type = isHidden ? 'text' : 'password';
+            toggleIcon.className = isHidden ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
+        }
+
+        function handleVotingAccess(event) {
+            event.preventDefault();
+            const tokenInput = document.getElementById('voting-token');
+            const error = document.getElementById('voting-error');
+            const link = document.getElementById('voting-link');
+
+            if (tokenInput.value === 'akehtinggi') {
+                error.classList.add('hidden');
+                link.classList.remove('hidden');
+            } else {
+                link.classList.add('hidden');
+                error.classList.remove('hidden');
+            }
+        }
+
+        function toggleQRISPasswordVisibility() {
+            const passwordInput = document.getElementById('qris-password');
+            const toggleIcon = document.getElementById('qris-password-toggle-icon');
+            const showPassword = passwordInput.type === 'password';
+
+            passwordInput.type = showPassword ? 'text' : 'password';
+            toggleIcon.className = showPassword ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
+        }
+
+        function handleQRISAccess(event) {
+            event.preventDefault();
+            const passwordInput = document.getElementById('qris-password');
+            const error = document.getElementById('qris-error');
+
+            if (passwordInput.value === 'omarnejad') {
+                error.classList.add('hidden');
+                document.getElementById('qris-access-form').classList.add('hidden');
+                document.getElementById('qris-content').classList.remove('hidden');
+                return;
+            }
+
+            error.classList.remove('hidden');
+            passwordInput.select();
+        }
+
+        async function downloadQRIS() {
+            try {
+                const response = await fetch(QRIS_URL);
+                if (!response.ok) throw new Error('QRIS tidak dapat diunduh');
+                const image = await response.blob();
+                const downloadLink = document.createElement('a');
+                downloadLink.href = URL.createObjectURL(image);
+                downloadLink.download = 'qris-pembayaran-kas.png';
+                downloadLink.click();
+                URL.revokeObjectURL(downloadLink.href);
+            } catch (error) {
+                window.open(QRIS_URL, '_blank', 'noopener');
+            }
+        }
+
+        async function shareQRIS() {
+            if (navigator.share) {
+                try {
+                    const response = await fetch(QRIS_URL);
+                    if (response.ok && navigator.canShare) {
+                        const image = new File([await response.blob()], 'qris-pembayaran-kas.png', { type: 'image/png' });
+                        if (navigator.canShare({ files: [image] })) {
+                            await navigator.share({ title: 'QRIS Pembayaran Kas', text: 'Bayar kas, tepat waktu.', files: [image] });
+                            return;
+                        }
                     }
-                });
-            }, {
-                threshold: 0.12,
-                rootMargin: '0px 0px -40px 0px'
-            });
+                    await navigator.share({ title: 'QRIS Pembayaran Kas', text: 'Bayar kas, tepat waktu.', url: QRIS_URL });
+                } catch (error) {
+                    if (error.name !== 'AbortError') showToast('Tidak dapat membagikan', 'Silakan coba lagi atau salin tautan QRIS.', 'error');
+                }
+            } else if (navigator.clipboard) {
+                try {
+                    await navigator.clipboard.writeText(QRIS_URL);
+                    showToast('Tautan disalin', 'Tautan QRIS siap dibagikan.', 'success');
+                } catch (error) {
+                    window.open(QRIS_URL, '_blank', 'noopener');
+                }
+            } else {
+                window.open(QRIS_URL, '_blank', 'noopener');
+            }
+        }
 
-            revealElements.forEach(el => revealObserver.observe(el));
-        });
+        // Target Google Drive Folder URL for VETERNA 28
+        const TARGET_DRIVE_URL = 'https://drive.google.com/drive/folders/1Iy86hVfA3Sa081EKJVXAgWOF_c3sVhfE?zx=79bczkdwnp9u';
+
+        // Account credentials and their destination links
+        const ACCOUNTS = [
+            {
+                username: 'veternities',
+                password: 'kesayanganbungakecil',
+                url: 'https://drive.google.com/drive/folders/1Iy86hVfA3Sa081EKJVXAgWOF_c3sVhfE?zx=79bczkdwnp9u'
+            },
+            {
+                username: 'adminveterna',
+                password: 'bahagia@selalu',
+                url: 'https://drive.google.com/drive/folders/1xluSyXLlQc13GjM5CgflRM4b7Fn2-TFu'
+            },
+            {
+                username: 'admin2sekben',
+                password: 'mesikecil!',
+                url: 'https://drive.google.com/drive/folders/1nn9EZqUxcCfmdnVU345ZwOFDtX1ERZ9_'
+            },
+            {
+                username: 'artistik@veterna',
+                password: 'saidun@kece',
+                url: 'https://drive.google.com/drive/folders/1bsrRMMiGV0UuwqyH-_06Vh7W7EzeVnwt'
+            },
+            {
+                username: 'dev#veterna',
+                password: 'web@veter',
+                url: 'https://github.com/virtueterna28/web.git'
+            },
+            {
+                username: 'dev#veterna',
+                password: 'web@vcolud',
+                url: 'https://github.com/virtueterna28/v-cloud.git'
+            },
+            {
+                username: 'vabsensi',
+                password: 'wayaheabsen',
+                url: 'https://v-absensi.virtueterna28.workers.dev/'
+            }
+        ];
+
+        /**
+         * Toggles password input visibility between text and password types
+         */
+        function togglePasswordVisibility() {
+            const passwordInput = document.getElementById('password');
+            const toggleIcon = document.getElementById('password-toggle-icon');
+
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.className = 'fa-regular fa-eye-slash';
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.className = 'fa-regular fa-eye';
+            }
+        }
+
+        let loginRedirectTimer = null;
+
+        /**
+         * Handles the login form submission
+         */
+        function handleLogin(event) {
+            event.preventDefault();
+            clearTimeout(loginRedirectTimer);
+
+            const usernameInput = document.getElementById('username').value.trim();
+            const passwordInput = document.getElementById('password').value.trim();
+            const errorElement = document.getElementById('login-error');
+            const errorMsgElement = document.getElementById('login-error-msg');
+            const loginBtn = document.getElementById('login-btn');
+            const btnText = document.getElementById('btn-text');
+            const btnIcon = document.getElementById('btn-icon');
+
+            // Restore the button before processing each new attempt.
+            loginBtn.disabled = false;
+            loginBtn.classList.remove('opacity-90', 'cursor-wait');
+            loginBtn.classList.add('hover:from-emerald-500', 'hover:to-teal-400');
+            btnText.textContent = 'Masuk ke V-Cloud';
+            btnIcon.className = 'fa-solid fa-arrow-right text-xs group-hover:translate-x-1 transition-transform';
+
+            // Hide previous errors
+            errorElement.classList.add('hidden');
+
+            // Find the account matching both username and password
+            const account = ACCOUNTS.find(
+                item => item.username === usernameInput && item.password === passwordInput
+            );
+
+            if (account) {
+                // SUCCESS STATE
+                showToast('Login Berhasil!', 'Mengarahkan ke tujuan akun...', 'success');
+
+                // Show the loading state without locking the button permanently.
+                loginBtn.disabled = false;
+                loginBtn.classList.remove('hover:from-emerald-500', 'hover:to-teal-400');
+                loginBtn.classList.add('opacity-90');
+                btnText.textContent = 'Membuka V-Cloud...';
+                btnIcon.className = 'fa-solid fa-circle-notch animate-spin text-sm';
+
+                // Replace any pending redirect if the form is submitted again.
+                loginRedirectTimer = setTimeout(() => {
+                    window.location.href = account.url;
+                }, 1500);
+
+            } else {
+                // FAILED STATE
+                errorElement.classList.remove('hidden');
+                
+                const usernameExists = ACCOUNTS.some(item => item.username === usernameInput);
+                if (!usernameExists) {
+                    errorMsgElement.textContent = 'Username santri tidak ditemukan!';
+                } else {
+                    errorMsgElement.textContent = 'Password yang Anda masukkan salah!';
+                }
+
+                showToast('Akses Ditolak', 'Username atau password salah.', 'error');
+                
+                // Shake animation for error feedback
+                const card = document.querySelector('.glass-card');
+                card.classList.add('animate-pulse');
+                setTimeout(() => card.classList.remove('animate-pulse'), 500);
+            }
+        }
+
+        /**
+         * Shows interactive toast notification
+         */
+        function showToast(title, message, type = 'info') {
+            const toast = document.getElementById('toast');
+            const toastIcon = document.getElementById('toast-icon');
+            const toastTitle = document.getElementById('toast-title');
+            const toastMessage = document.getElementById('toast-message');
+
+            toastTitle.textContent = title;
+            toastMessage.textContent = message;
+
+            if (type === 'success') {
+                toastIcon.className = "w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30";
+                toastIcon.innerHTML = '<i class="fa-solid fa-check text-lg"></i>';
+            } else if (type === 'error') {
+                toastIcon.className = "w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-red-500/20 text-red-400 border border-red-500/30";
+                toastIcon.innerHTML = '<i class="fa-solid fa-xmark text-lg"></i>';
+            } else {
+                toastIcon.className = "w-10 h-10 rounded-xl flex items-center justify-center shrink-0 bg-teal-500/20 text-teal-400 border border-teal-500/30";
+                toastIcon.innerHTML = '<i class="fa-solid fa-info text-lg"></i>';
+            }
+
+            toast.classList.remove('translate-x-full', 'opacity-0', 'pointer-events-none');
+            toast.classList.add('translate-x-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-x-0', 'opacity-100');
+                toast.classList.add('translate-x-full', 'opacity-0', 'pointer-events-none');
+            }, 6000);
+        }
     </script>
 </body>
 </html>
